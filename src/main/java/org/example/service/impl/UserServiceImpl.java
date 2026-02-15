@@ -1,0 +1,155 @@
+package org.example.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.example.dto.UserLoginRequest;
+import org.example.dto.UserLoginResponse;
+import org.example.dto.UserRegisterRequest;
+import org.example.entity.User;
+import org.example.exception.BusinessException;
+import org.example.mapper.UserMapper;
+import org.example.service.UserService;
+import org.example.util.JwtUtil;
+import org.example.util.PasswordUtil;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+/**
+ * 用户服务实现类
+ */
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class UserServiceImpl implements UserService {
+    
+    private final UserMapper userMapper;
+    private final JwtUtil jwtUtil;
+    
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public User register(UserRegisterRequest request) {
+        log.info("用户注册开始，用户名: {}", request.getUsername());
+        
+        // 1. 至少需要提供邮箱或手机号中的一个
+        if (!StringUtils.hasText(request.getEmail()) && !StringUtils.hasText(request.getPhone())) {
+            log.warn("注册失败：未提供邮箱或手机号");
+            throw new BusinessException("邮箱和手机号至少需要提供一个");
+        }
+        
+        // 2. 一次性校验用户名、邮箱、手机号是否已存在（优化数据库查询）
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername, request.getUsername())
+                .or(StringUtils.hasText(request.getEmail()), w -> w.eq(User::getEmail, request.getEmail()))
+                .or(StringUtils.hasText(request.getPhone()), w -> w.eq(User::getPhone, request.getPhone()));
+        
+        User existUser = userMapper.selectOne(wrapper);
+        if (existUser != null) {
+            if (existUser.getUsername().equals(request.getUsername())) {
+                log.warn("注册失败：用户名已存在 - {}", request.getUsername());
+                throw new BusinessException("用户名已存在");
+            }
+            if (StringUtils.hasText(request.getEmail()) && request.getEmail().equals(existUser.getEmail())) {
+                log.warn("注册失败：邮箱已被注册 - {}", request.getEmail());
+                throw new BusinessException("邮箱已被注册");
+            }
+            if (StringUtils.hasText(request.getPhone()) && request.getPhone().equals(existUser.getPhone())) {
+                log.warn("注册失败：手机号已被注册 - {}", request.getPhone());
+                throw new BusinessException("手机号已被注册");
+            }
+        }
+        
+        // 3. 创建用户对象
+        User user = new User();
+        user.setUsername(request.getUsername());
+        user.setPassword(PasswordUtil.encode(request.getPassword()));
+        user.setEmail(request.getEmail());
+        user.setPhone(request.getPhone());
+        user.setNickname(StringUtils.hasText(request.getNickname()) ? request.getNickname() : request.getUsername());
+        user.setStatus(1); // 默认状态：正常
+        user.setGender(0); // 默认性别：未知
+        
+        // 4. 保存到数据库
+        int result = userMapper.insert(user);
+        if (result <= 0) {
+            log.error("注册失败：数据库插入失败 - {}", request.getUsername());
+            throw new BusinessException("注册失败，请稍后重试");
+        }
+        
+        log.info("用户注册成功，用户ID: {}, 用户名: {}", user.getId(), user.getUsername());
+        
+        // 5. 返回用户信息（不包含密码）
+        user.setPassword(null);
+        return user;
+    }
+    
+    @Override
+    public UserLoginResponse login(UserLoginRequest request) {
+        log.info("用户登录尝试，账号: {}", request.getAccount());
+        
+        // 1. 根据账号查询用户（账号可能是用户名、邮箱或手机号）
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.and(w -> w.eq(User::getUsername, request.getAccount())
+                .or().eq(User::getEmail, request.getAccount())
+                .or().eq(User::getPhone, request.getAccount()));
+        
+        User user = userMapper.selectOne(wrapper);
+        
+        // 2. 校验用户是否存在
+        if (user == null) {
+            log.warn("登录失败：账号不存在 - {}", request.getAccount());
+            throw new BusinessException("账号或密码错误");
+        }
+        
+        // 3. 校验用户状态
+        if (user.getStatus() == 0) {
+            log.warn("登录失败：账号已被禁用 - {}", request.getAccount());
+            throw new BusinessException("账号已被禁用，请联系管理员");
+        }
+        
+        // 4. 校验密码
+        if (!PasswordUtil.matches(request.getPassword(), user.getPassword())) {
+            log.warn("登录失败：密码错误 - {}", request.getAccount());
+            throw new BusinessException("账号或密码错误");
+        }
+        
+        // 5. 生成Token
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername());
+        
+        log.info("用户登录成功，用户ID: {}, 用户名: {}", user.getId(), user.getUsername());
+        
+        // 6. 返回登录响应
+        return new UserLoginResponse(
+                token,
+                user.getId(),
+                user.getUsername(),
+                user.getNickname(),
+                user.getAvatar()
+        );
+    }
+    
+    @Override
+    public User getUserById(Long userId) {
+        User user = userMapper.selectById(userId);
+        if (user == null) {
+            throw new BusinessException("用户不存在");
+        }
+        // 不返回密码
+        user.setPassword(null);
+        return user;
+    }
+    
+    @Override
+    public User getUserByUsername(String username) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername, username);
+        User user = userMapper.selectOne(wrapper);
+        if (user == null) {
+            throw new BusinessException("用户不存在");
+        }
+        // 不返回密码
+        user.setPassword(null);
+        return user;
+    }
+}
