@@ -355,6 +355,216 @@ GET /api/user/info/1
 
 ---
 
+### 1.6 用户偏好设置
+
+**接口描述**：设置和管理用户的兴趣偏好标签，用于个性化推荐
+
+- **URL**：`POST /api/user/preference/{userId}`
+- **请求方式**：`POST`
+- **是否需要认证**：✅ 是（后续添加拦截器后启用）
+
+#### 路径参数
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| userId | Long | ✅ | 用户ID |
+
+#### 请求参数
+
+```json
+{
+  "preferenceType": "attraction_tag",
+  "preferenceValues": ["爬山", "风景", "美食", "历史", "购物"]
+}
+```
+
+| 参数名 | 类型 | 必填 | 说明 | 校验规则 |
+|--------|------|------|------|----------|
+| preferenceType | String | ❌ | 偏好类型 | 默认为"attraction_tag" |
+| preferenceValues | Array | ✅ | 偏好标签列表 | 1-20个标签 |
+
+**说明**：设置偏好为覆盖式更新，会删除旧的偏好并保存新的偏好。
+
+#### 成功响应示例
+
+```json
+{
+  "code": 200,
+  "message": "设置偏好成功",
+  "data": {
+    "preferenceType": "attraction_tag",
+    "preferenceValues": ["爬山", "风景", "美食", "历史", "购物"]
+  }
+}
+```
+
+#### 获取用户偏好
+
+- **URL**：`GET /api/user/preference/{userId}`
+- **请求方式**：`GET`
+
+**成功响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "preferenceType": "attraction_tag",
+    "preferenceValues": ["爬山", "风景", "美食", "历史", "购物"]
+  }
+}
+```
+
+#### 检查是否已设置偏好
+
+- **URL**：`GET /api/user/preference/{userId}/exists`
+- **请求方式**：`GET`
+
+**成功响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": true
+}
+```
+
+---
+
+### 1.7 用户收藏管理
+
+**接口描述**：管理用户收藏的景点
+
+#### 1. 收藏景点
+
+- **URL**：`POST /api/favorite/{userId}`
+- **请求方式**：`POST`
+- **是否需要认证**：✅ 是
+
+**请求参数**：
+
+```json
+{
+  "attractionId": 1
+}
+```
+
+**成功响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "收藏成功",
+  "data": {
+    "id": 1,
+    "userId": 6,
+    "attractionId": 1,
+    "createdTime": "2026-02-16 19:58:18"
+  }
+}
+```
+
+**错误响应**：
+
+```json
+{
+  "code": 500,
+  "message": "该景点已被收藏",
+  "data": null
+}
+```
+
+#### 2. 取消收藏（通过收藏ID）
+
+- **URL**：`DELETE /api/favorite/{userId}/{favoriteId}`
+- **请求方式**：`DELETE`
+- **是否需要认证**：✅ 是
+
+**成功响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "取消收藏成功",
+  "data": null
+}
+```
+
+#### 3. 取消收藏（通过景点ID）
+
+- **URL**：`DELETE /api/favorite/{userId}/attraction/{attractionId}`
+- **请求方式**：`DELETE`
+- **是否需要认证**：✅ 是
+
+**成功响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "取消收藏成功",
+  "data": null
+}
+```
+
+#### 4. 获取收藏列表（分页）
+
+- **URL**：`GET /api/favorite/{userId}/list`
+- **请求方式**：`GET`
+- **是否需要认证**：✅ 是
+
+**请求参数**：
+
+| 参数名 | 类型 | 必填 | 说明 | 默认值 |
+|--------|------|------|------|--------|
+| page | Integer | ❌ | 页码 | 1 |
+| size | Integer | ❌ | 每页数量 | 10 |
+
+**成功响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "records": [
+      {
+        "id": 1,
+        "userId": 6,
+        "attractionId": 1,
+        "attractionName": "Forbidden City",
+        "attractionImage": "https://example.com/palace.jpg",
+        "cityName": "北京",
+        "createdTime": "2026-02-16 19:58:18"
+      }
+    ],
+    "total": 1,
+    "size": 10,
+    "current": 1,
+    "pages": 1
+  }
+}
+```
+
+#### 5. 检查是否已收藏
+
+- **URL**：`GET /api/favorite/{userId}/check/{attractionId}`
+- **请求方式**：`GET`
+- **是否需要认证**：✅ 是
+
+**成功响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": true
+}
+```
+
+---
+
 ## 🔜 二、城市与景点模块（待开发）
 
 ### 2.1 城市相关接口（规划中）
@@ -509,9 +719,25 @@ Authorization: Bearer {刚才获取的token}
   - ✅ 创建UserUpdateRequest DTO用于接收更新请求
   - ✅ 更新API接口文档
 
+### v1.2.0 (2026-02-16)
+- ✅ 完成用户偏好设置功能（1.3功能）
+  - ✅ 设置用户偏好标签（覆盖式更新）
+  - ✅ 获取用户偏好标签
+  - ✅ 检查用户是否已设置偏好
+  - ✅ 创建UserPreference实体类和相关DTO
+  - ✅ 创建UserPreferenceMapper、Service和Controller
+- ✅ 完成用户收藏管理功能（1.4功能）
+  - ✅ 收藏景点（防重复收藏）
+  - ✅ 取消收藏（通过收藏ID或景点ID）
+  - ✅ 获取收藏列表（分页，关联查询景点和城市信息）
+  - ✅ 检查是否已收藏
+  - ✅ 创建Favorite实体类和相关DTO
+  - ✅ 创建FavoriteMapper、Service和Controller
+- ✅ 新增测试景点数据（5个测试景点）
+- ✅ 全部接口测试通过
+- ✅ 更新API接口文档
+
 ### 待开发功能
-- ⏳ 用户偏好设置（1.3功能）
-- ⏳ 用户收藏管理（1.4功能）
 - ⏳ 城市与景点推荐模块
 - ⏳ 社交互动模块
 - ⏳ 后台管理模块
