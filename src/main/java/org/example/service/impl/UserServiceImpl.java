@@ -3,15 +3,14 @@ package org.example.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.dto.UserLoginRequest;
-import org.example.dto.UserLoginResponse;
-import org.example.dto.UserRegisterRequest;
+import org.example.dto.*;
 import org.example.entity.User;
 import org.example.exception.BusinessException;
 import org.example.mapper.UserMapper;
 import org.example.service.UserService;
 import org.example.util.JwtUtil;
 import org.example.util.PasswordUtil;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -151,5 +150,83 @@ public class UserServiceImpl implements UserService {
         // 不返回密码
         user.setPassword(null);
         return user;
+    }
+    
+    @Override
+    public UserInfoResponse getUserInfo(Long userId) {
+        log.info("获取用户信息，用户ID: {}", userId);
+        
+        // 1. 查询用户信息
+        User user = userMapper.selectById(userId);
+        if (user == null) {
+            log.warn("用户不存在，用户ID: {}", userId);
+            throw new BusinessException("用户不存在");
+        }
+        
+        // 2. 转换为响应DTO
+        UserInfoResponse response = new UserInfoResponse();
+        BeanUtils.copyProperties(user, response);
+        
+        // 3. 手机号脱敏处理
+        response.maskPhone();
+        
+        log.info("获取用户信息成功，用户ID: {}", userId);
+        return response;
+    }
+    
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public UserInfoResponse updateUserInfo(Long userId, UserUpdateRequest request) {
+        log.info("更新用户信息开始，用户ID: {}", userId);
+        
+        // 1. 查询用户是否存在
+        User user = userMapper.selectById(userId);
+        if (user == null) {
+            log.warn("用户不存在，用户ID: {}", userId);
+            throw new BusinessException("用户不存在");
+        }
+        
+        // 2. 更新用户信息（只更新非空字段）
+        boolean needUpdate = false;
+        
+        if (StringUtils.hasText(request.getNickname())) {
+            user.setNickname(request.getNickname());
+            needUpdate = true;
+        }
+        
+        if (StringUtils.hasText(request.getAvatar())) {
+            user.setAvatar(request.getAvatar());
+            needUpdate = true;
+        }
+        
+        if (request.getGender() != null) {
+            user.setGender(request.getGender());
+            needUpdate = true;
+        }
+        
+        if (request.getSignature() != null) {
+            // 允许设置为空字符串来清除签名
+            user.setSignature(request.getSignature());
+            needUpdate = true;
+        }
+        
+        // 3. 如果有更新，则保存到数据库
+        if (needUpdate) {
+            int result = userMapper.updateById(user);
+            if (result <= 0) {
+                log.error("更新用户信息失败，用户ID: {}", userId);
+                throw new BusinessException("更新用户信息失败");
+            }
+            log.info("更新用户信息成功，用户ID: {}", userId);
+        } else {
+            log.info("没有需要更新的字段，用户ID: {}", userId);
+        }
+        
+        // 4. 返回更新后的用户信息
+        UserInfoResponse response = new UserInfoResponse();
+        BeanUtils.copyProperties(user, response);
+        response.maskPhone();
+        
+        return response;
     }
 }

@@ -235,14 +235,13 @@ GET /api/user/info/1
 | id | Long | 用户ID |
 | username | String | 用户名 |
 | email | String | 邮箱 |
-| phone | String | 手机号 |
+| phone | String | 手机号（已脱敏，如：138****0000） |
 | nickname | String | 昵称 |
 | avatar | String | 头像URL |
 | gender | Integer | 性别（0-未知，1-男，2-女） |
 | signature | String | 个性签名 |
 | status | Integer | 状态（0-禁用，1-正常） |
 | createdTime | String | 注册时间 |
-| updatedTime | String | 更新时间 |
 
 #### 错误响应示例
 
@@ -256,7 +255,83 @@ GET /api/user/info/1
 
 ---
 
-### 1.4 退出登录
+### 1.4 更新用户信息
+
+**接口描述**：更新当前用户的个人信息（支持修改昵称、头像、性别、个性签名）
+
+- **URL**：`/api/user/info/{userId}`
+- **请求方式**：`PUT`
+- **是否需要认证**：✅ 是（后续添加拦截器后启用）
+
+#### 路径参数
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| userId | Long | ✅ | 用户ID |
+
+#### 请求参数
+
+```json
+{
+  "nickname": "更新后的昵称",
+  "avatar": "https://example.com/new-avatar.jpg",
+  "gender": 1,
+  "signature": "更新后的个性签名"
+}
+```
+
+| 参数名 | 类型 | 必填 | 说明 | 校验规则 |
+|--------|------|------|------|----------|
+| nickname | String | ❌ | 昵称 | 1-50个字符 |
+| avatar | String | ❌ | 头像URL | 最多500个字符 |
+| gender | Integer | ❌ | 性别 | 0-未知，1-男，2-女 |
+| signature | String | ❌ | 个性签名 | 最多200个字符 |
+
+**说明**：所有字段都是可选的，只会更新传入的字段，未传入的字段不会被修改。
+
+#### 成功响应示例
+
+```json
+{
+  "code": 200,
+  "message": "更新个人信息成功",
+  "data": {
+    "id": 1,
+    "username": "testuser",
+    "email": "test@example.com",
+    "phone": "138****0000",
+    "nickname": "更新后的昵称",
+    "avatar": "https://example.com/new-avatar.jpg",
+    "gender": 1,
+    "signature": "更新后的个性签名",
+    "status": 1,
+    "createdTime": "2026-02-12 20:30:00"
+  }
+}
+```
+
+#### 错误响应示例
+
+```json
+{
+  "code": 500,
+  "message": "用户不存在",
+  "data": null
+}
+```
+
+#### 可能的错误消息
+
+- `用户不存在`
+- `昵称长度必须在1-50个字符之间`
+- `头像URL长度不能超过500个字符`
+- `性别值必须为0、1或2`
+- `个性签名长度不能超过200个字符`
+- `更新用户信息失败`
+
+---
+
+### 1.5 退出登录
 
 **接口描述**：用户退出登录
 
@@ -427,7 +502,16 @@ Authorization: Bearer {刚才获取的token}
 - ✅ 全局异常处理
 - ✅ 参数校验
 
+### v1.1.0 (2026-02-16)
+- ✅ 完成个人信息管理功能（1.2功能）
+  - ✅ 查看个人信息（返回UserInfoResponse，手机号脱敏）
+  - ✅ 编辑个人信息（昵称、头像、性别、个性签名）
+  - ✅ 创建UserUpdateRequest DTO用于接收更新请求
+  - ✅ 更新API接口文档
+
 ### 待开发功能
+- ⏳ 用户偏好设置（1.3功能）
+- ⏳ 用户收藏管理（1.4功能）
 - ⏳ 城市与景点推荐模块
 - ⏳ 社交互动模块
 - ⏳ 后台管理模块

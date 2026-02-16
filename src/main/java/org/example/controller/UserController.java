@@ -3,9 +3,7 @@ package org.example.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.common.Result;
-import org.example.dto.UserLoginRequest;
-import org.example.dto.UserLoginResponse;
-import org.example.dto.UserRegisterRequest;
+import org.example.dto.*;
 import org.example.entity.User;
 import org.example.service.UserService;
 import org.springframework.web.bind.annotation.*;
@@ -39,13 +37,25 @@ public class UserController {
     }
     
     /**
-     * 获取当前用户信息（需要登录）
-     * 这里暂时通过请求头传递userId，后续可以通过JWT拦截器自动获取
+     * 获取用户信息（需要登录）
+     * 这里暂时通过路径参数传递userId，后续可以通过JWT拦截器自动获取
      */
     @GetMapping("/info/{userId}")
-    public Result<User> getUserInfo(@PathVariable Long userId) {
-        User user = userService.getUserById(userId);
-        return Result.success(user);
+    public Result<UserInfoResponse> getUserInfo(@PathVariable Long userId) {
+        UserInfoResponse response = userService.getUserInfo(userId);
+        return Result.success(response);
+    }
+    
+    /**
+     * 更新用户信息（需要登录）
+     * 这里暂时通过路径参数传递userId，后续可以通过JWT拦截器自动获取
+     */
+    @PutMapping("/info/{userId}")
+    public Result<UserInfoResponse> updateUserInfo(
+            @PathVariable Long userId,
+            @Valid @RequestBody UserUpdateRequest request) {
+        UserInfoResponse response = userService.updateUserInfo(userId, request);
+        return Result.success(response, "更新个人信息成功");
     }
     
     /**

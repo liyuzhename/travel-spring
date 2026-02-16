@@ -1,8 +1,6 @@
 package org.example.service;
 
-import org.example.dto.UserLoginRequest;
-import org.example.dto.UserLoginResponse;
-import org.example.dto.UserRegisterRequest;
+import org.example.dto.*;
 import org.example.entity.User;
 
 /**
@@ -37,4 +35,19 @@ public interface UserService {
      * @return 用户信息
      */
     User getUserByUsername(String username);
+    
+    /**
+     * 获取用户信息响应（不含敏感信息）
+     * @param userId 用户ID
+     * @return 用户信息响应
+     */
+    UserInfoResponse getUserInfo(Long userId);
+    
+    /**
+     * 更新用户信息
+     * @param userId 用户ID
+     * @param request 更新请求
+     * @return 更新后的用户信息
+     */
+    UserInfoResponse updateUserInfo(Long userId, UserUpdateRequest request);
 }

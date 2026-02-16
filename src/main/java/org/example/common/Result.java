@@ -49,6 +49,13 @@ public class Result<T> {
     }
     
     /**
+     * 成功响应（带数据和自定义消息）
+     */
+    public static <T> Result<T> success(T data, String message) {
+        return new Result<>(200, message, data);
+    }
+    
+    /**
      * 失败响应
      */
     public static <T> Result<T> error(String message) {
