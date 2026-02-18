@@ -20,21 +20,19 @@ public class UserPreferenceController {
     
     /**
      * 获取用户偏好
-     * 这里暂时通过路径参数传递userId，后续可以通过JWT拦截器自动获取
      */
     @GetMapping("/{userId}")
-    public Result<UserPreferenceResponse> getUserPreferences(@PathVariable Long userId) {
+    public Result<UserPreferenceResponse> getUserPreferences(@PathVariable("userId") Long userId) {
         UserPreferenceResponse response = userPreferenceService.getUserPreferences(userId);
         return Result.success(response);
     }
     
     /**
      * 设置用户偏好（覆盖式更新）
-     * 这里暂时通过路径参数传递userId，后续可以通过JWT拦截器自动获取
      */
     @PostMapping("/{userId}")
     public Result<UserPreferenceResponse> setUserPreferences(
-            @PathVariable Long userId,
+            @PathVariable("userId") Long userId,
             @Valid @RequestBody UserPreferenceRequest request) {
         UserPreferenceResponse response = userPreferenceService.setUserPreferences(userId, request);
         return Result.success(response, "设置偏好成功");
@@ -44,7 +42,7 @@ public class UserPreferenceController {
      * 检查用户是否已设置偏好
      */
     @GetMapping("/{userId}/exists")
-    public Result<Boolean> hasPreferences(@PathVariable Long userId) {
+    public Result<Boolean> hasPreferences(@PathVariable("userId") Long userId) {
         boolean exists = userPreferenceService.hasPreferences(userId);
         return Result.success(exists);
     }

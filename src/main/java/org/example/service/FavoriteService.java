@@ -4,6 +4,9 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.example.dto.FavoriteRequest;
 import org.example.dto.FavoriteResponse;
 
+import java.util.Collection;
+import java.util.Set;
+
 /**
  * 收藏服务接口
  */
@@ -47,4 +50,12 @@ public interface FavoriteService {
      * @return true-已收藏，false-未收藏
      */
     boolean isFavorited(Long userId, Long attractionId);
+
+    /**
+     * 批量查询用户已收藏的景点ID集合（解决N+1问题）
+     * @param userId 用户ID
+     * @param attractionIds 景点ID集合
+     * @return 已收藏的景点ID集合
+     */
+    Set<Long> batchGetFavoritedIds(Long userId, Collection<Long> attractionIds);
 }

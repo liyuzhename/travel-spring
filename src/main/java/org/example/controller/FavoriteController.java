@@ -21,11 +21,10 @@ public class FavoriteController {
     
     /**
      * 收藏景点
-     * 这里暂时通过路径参数传递userId，后续可以通过JWT拦截器自动获取
      */
     @PostMapping("/{userId}")
     public Result<FavoriteResponse> addFavorite(
-            @PathVariable Long userId,
+            @PathVariable("userId") Long userId,
             @Valid @RequestBody FavoriteRequest request) {
         FavoriteResponse response = favoriteService.addFavorite(userId, request);
         return Result.success(response, "收藏成功");
@@ -36,8 +35,8 @@ public class FavoriteController {
      */
     @DeleteMapping("/{userId}/{favoriteId}")
     public Result<Void> removeFavorite(
-            @PathVariable Long userId,
-            @PathVariable Long favoriteId) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("favoriteId") Long favoriteId) {
         favoriteService.removeFavorite(userId, favoriteId);
         return Result.success("取消收藏成功");
     }
@@ -47,8 +46,8 @@ public class FavoriteController {
      */
     @DeleteMapping("/{userId}/attraction/{attractionId}")
     public Result<Void> removeFavoriteByAttractionId(
-            @PathVariable Long userId,
-            @PathVariable Long attractionId) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("attractionId") Long attractionId) {
         favoriteService.removeFavoriteByAttractionId(userId, attractionId);
         return Result.success("取消收藏成功");
     }
@@ -58,9 +57,9 @@ public class FavoriteController {
      */
     @GetMapping("/{userId}/list")
     public Result<IPage<FavoriteResponse>> getUserFavorites(
-            @PathVariable Long userId,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @PathVariable("userId") Long userId,
+            @RequestParam(name = "page", defaultValue = "1") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size) {
         IPage<FavoriteResponse> result = favoriteService.getUserFavorites(userId, page, size);
         return Result.success(result);
     }
@@ -70,8 +69,8 @@ public class FavoriteController {
      */
     @GetMapping("/{userId}/check/{attractionId}")
     public Result<Boolean> isFavorited(
-            @PathVariable Long userId,
-            @PathVariable Long attractionId) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("attractionId") Long attractionId) {
         boolean favorited = favoriteService.isFavorited(userId, attractionId);
         return Result.success(favorited);
     }

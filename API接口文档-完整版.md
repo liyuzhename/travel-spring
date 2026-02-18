@@ -565,22 +565,448 @@ GET /api/user/info/1
 
 ---
 
-## 🔜 二、城市与景点模块（待开发）
+## 二、城市与景点模块
 
-### 2.1 城市相关接口（规划中）
+### 2.1 获取热门城市列表
 
-- `GET /api/city/list` - 获取城市列表
-- `GET /api/city/hot` - 获取热门城市
-- `GET /api/city/{id}` - 获取城市详情
-- `GET /api/city/search?keyword=北京` - 搜索城市
+**接口描述**：获取热门城市列表（按热度分数排序）
 
-### 2.2 景点相关接口（规划中）
+- **URL**：`GET /api/city/hot`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否
 
-- `GET /api/attraction/list` - 获取景点列表（分页）
-- `GET /api/attraction/{id}` - 获取景点详情
-- `GET /api/attraction/recommend` - 个性化推荐景点
-- `GET /api/attraction/hot` - 热门景点排行榜
-- `GET /api/attraction/similar/{id}` - 相似景点推荐
+#### 请求参数
+
+| 参数名 | 类型 | 必填 | 说明 | 默认值 |
+|--------|------|------|------|--------|
+| limit | Integer | ❌ | 返回数量 | 10 |
+
+**请求示例**：
+```
+GET /api/city/hot?limit=5
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": [
+    {
+      "id": 1,
+      "cityName": "北京",
+      "province": "北京市",
+      "description": "中国首都，历史文化名城",
+      "coverImage": null,
+      "hotScore": 100,
+      "attractionCount": 2
+    }
+  ]
+}
+```
+
+---
+
+### 2.2 搜索城市
+
+**接口描述**：根据关键词搜索城市（支持城市名和省份模糊匹配）
+
+- **URL**：`GET /api/city/search`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否
+
+#### 请求参数
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| keyword | String | ✅ | 搜索关键词 |
+
+**请求示例**：
+```
+GET /api/city/search?keyword=北京
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": [
+    {
+      "id": 1,
+      "cityName": "北京",
+      "province": "北京市",
+      "description": "中国首都，历史文化名城",
+      "coverImage": null,
+      "hotScore": 100,
+      "attractionCount": 2
+    }
+  ]
+}
+```
+
+---
+
+### 2.3 获取城市详情
+
+**接口描述**：获取指定城市的详细信息，同时返回该城市前 20 个景点
+
+- **URL**：`GET /api/city/{cityId}`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否
+
+#### 路径参数
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| cityId | Long | ✅ | 城市ID |
+
+**请求示例**：
+```
+GET /api/city/1
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "id": 1,
+    "cityName": "北京",
+    "province": "北京市",
+    "description": "中国首都，历史文化名城",
+    "coverImage": "https://picsum.photos/600/400?random=1",
+    "hotScore": 100,
+    "attractionCount": 13,
+    "attractions": [
+      {
+        "id": 25,
+        "cityId": 1,
+        "cityName": "北京",
+        "name": "颐和园",
+        "description": "清代皇家园林",
+        "images": ["https://example.com/img.jpg"],
+        "tags": ["history", "scenery"],
+        "rating": 4.80,
+        "address": "北京市海淀区",
+        "openingHours": "06:30-18:00",
+        "ticketPrice": "30元",
+        "viewCount": 150,
+        "collectCount": 45,
+        "commentCount": 30,
+        "isFavorited": false
+      }
+    ]
+  }
+}
+```
+
+**响应字段说明**：
+
+| 字段名 | 类型 | 说明 |
+|--------|------|------|
+| id | Long | 城市ID |
+| cityName | String | 城市名称 |
+| province | String | 省份 |
+| description | String | 城市描述 |
+| coverImage | String | 城市封面图URL |
+| hotScore | Integer | 热度分数 |
+| attractionCount | Integer | 该城市景点总数 |
+| attractions | Array | 该城市景点列表（最多返回 20 个），景点字段见 2.5 节 |
+
+**错误响应**：
+```json
+{ "code": 500, "message": "城市不存在", "data": null }
+```
+
+---
+
+### 2.4 获取所有城市列表
+
+**接口描述**：获取所有城市列表（按热度排序，最多100个）
+
+- **URL**：`GET /api/city/list`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否
+
+**成功响应示例**：与热门城市接口格式相同
+
+---
+
+### 2.5 查询景点列表（分页、筛选、排序）
+
+**接口描述**：查询景点列表，支持按城市筛选、关键词搜索、标签筛选、多种排序方式
+
+- **URL**：`GET /api/attraction/list`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否（登录用户会返回收藏状态）
+
+#### 请求参数
+
+| 参数名 | 类型 | 必填 | 说明 | 默认值 | 限制 |
+|--------|------|------|------|--------|------|
+| cityId | Long | ❌ | 城市ID（筛选） | - | - |
+| keyword | String | ❌ | 关键词（搜索名称或描述） | - | - |
+| tags | String | ❌ | 标签（筛选，多个标签重复参数传递） | - | - |
+| sortBy | String | ❌ | 排序字段（rating/collectCount/viewCount） | - | - |
+| sortOrder | String | ❌ | 排序方向（asc/desc） | desc | - |
+| page | Integer | ❌ | 页码 | 1 | 最小值：1，小于 1 自动修正为 1 |
+| size | Integer | ❌ | 每页数量 | 10 | 范围：1-100，超出范围自动修正为 10 |
+| userId | Long | ❌ | 用户ID（用于返回收藏状态） | - | - |
+
+**多标签筛选示例**：
+```
+GET /api/attraction/list?tags=history&tags=culture&cityId=1
+```
+
+**请求示例**：
+```
+GET /api/attraction/list?cityId=1&tags=history&sortBy=rating&sortOrder=desc&page=1&size=10&userId=6
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "records": [
+      {
+        "id": 2,
+        "cityId": 1,
+        "cityName": "北京",
+        "name": "Great Wall",
+        "description": "One of the Seven Wonders of the World",
+        "images": ["https://example.com/wall.jpg"],
+        "tags": ["history", "scenery"],
+        "rating": 4.90,
+        "address": "Beijing",
+        "openingHours": null,
+        "ticketPrice": null,
+        "viewCount": 0,
+        "collectCount": 0,
+        "commentCount": 0,
+        "isFavorited": false
+      }
+    ],
+    "total": 2,
+    "size": 10,
+    "current": 1,
+    "pages": 1
+  }
+}
+```
+
+---
+
+### 2.6 获取景点详情
+
+**接口描述**：获取景点详细信息，并自动增加浏览次数
+
+- **URL**：`GET /api/attraction/{attractionId}`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否（登录用户会返回收藏状态）
+
+#### 路径参数
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| attractionId | Long | ✅ | 景点ID |
+
+#### 请求参数
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| userId | Long | ❌ | 用户ID（用于返回收藏状态） |
+
+**请求示例**：
+```
+GET /api/attraction/1?userId=6
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "id": 1,
+    "cityId": 1,
+    "cityName": "北京",
+    "name": "Forbidden City",
+    "description": "Imperial Palace of Ming and Qing Dynasties",
+    "images": ["https://example.com/palace.jpg"],
+    "tags": ["history", "culture"],
+    "rating": 4.80,
+    "address": "Beijing",
+    "openingHours": null,
+    "ticketPrice": null,
+    "viewCount": 1,
+    "collectCount": 0,
+    "commentCount": 0,
+    "isFavorited": true
+  }
+}
+```
+
+**说明**：每次访问该接口，景点的浏览次数（viewCount）会自动 +1，返回的 `viewCount` 已包含本次访问。
+
+---
+
+### 2.7 基于偏好的智能推荐
+
+**接口描述**：根据用户偏好标签推荐景点，未登录或无偏好时返回热门景点
+
+- **URL**：`GET /api/attraction/recommend`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否（登录用户传 userId 可获得个性化推荐）
+
+#### 请求参数
+
+| 参数名 | 类型 | 必填 | 说明 | 默认值 |
+|--------|------|------|------|--------|
+| userId | Long | ❌ | 用户ID（有则按偏好推荐，无则按热度推荐） | - |
+| cityId | Long | ❌ | 城市ID（限定推荐范围，为空则全站推荐） | - |
+| limit | Integer | ❌ | 返回数量 | 10 |
+
+**请求示例**：
+```
+GET /api/attraction/recommend?userId=1&cityId=1&limit=10
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": [
+    {
+      "id": 1,
+      "cityId": 1,
+      "cityName": "北京",
+      "name": "故宫",
+      "images": ["https://example.com/palace.jpg"],
+      "tags": ["history", "culture"],
+      "rating": 4.80,
+      "collectCount": 1000,
+      "isFavorited": true
+    }
+  ]
+}
+```
+
+**推荐逻辑说明**：
+1. 若 `userId` 有值：读取该用户的偏好标签，匹配包含这些标签的景点，按收藏数+评分+浏览数排序
+2. 若匹配结果不足 `limit` 条：自动补充热门景点
+3. 若 `userId` 为空或用户无偏好：直接返回热门景点
+
+---
+
+### 2.8 热门景点排行榜
+
+**接口描述**：按收藏数、评论数、评分、浏览数综合排序的热门景点榜单
+
+- **URL**：`GET /api/attraction/hot`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否
+
+#### 请求参数
+
+| 参数名 | 类型 | 必填 | 说明 | 默认值 |
+|--------|------|------|------|--------|
+| cityId | Long | ❌ | 城市ID（为空则全站排行） | - |
+| limit | Integer | ❌ | 返回数量 | 10 |
+
+**请求示例**：
+```
+GET /api/attraction/hot?cityId=1&limit=10
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": [
+    {
+      "id": 2,
+      "cityId": 1,
+      "cityName": "北京",
+      "name": "长城",
+      "images": ["https://example.com/wall.jpg"],
+      "tags": ["history", "scenery"],
+      "rating": 4.90,
+      "collectCount": 2000,
+      "commentCount": 500,
+      "viewCount": 10000,
+      "isFavorited": false
+    }
+  ]
+}
+```
+
+**排序规则**：收藏数 > 评论数 > 评分 > 浏览数（依次降序）
+
+---
+
+### 2.9 相似景点推荐
+
+**接口描述**：根据景点标签相似度推荐相关景点，优先同城市，标签越相似排越前
+
+- **URL**：`GET /api/attraction/{attractionId}/similar`
+- **请求方式**：`GET`
+- **是否需要认证**：❌ 否（登录用户传 userId 可获得收藏状态）
+
+#### 路径参数
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| attractionId | Long | ✅ | 景点ID |
+
+#### 请求参数
+
+| 参数名 | 类型 | 必填 | 说明 | 默认值 |
+|--------|------|------|------|--------|
+| limit | Integer | ❌ | 返回数量 | 10 |
+| userId | Long | ❌ | 用户ID（用于返回收藏状态） | - |
+
+**请求示例**：
+```
+GET /api/attraction/1/similar?limit=6&userId=1
+```
+
+**成功响应示例**：
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": [
+    {
+      "id": 25,
+      "cityId": 1,
+      "cityName": "北京",
+      "name": "颐和园",
+      "images": ["https://example.com/summer_palace.jpg"],
+      "tags": ["history", "scenery"],
+      "rating": 4.80,
+      "collectCount": 800,
+      "isFavorited": false
+    }
+  ]
+}
+```
+
+**相似度规则**：
+1. 标签匹配（OR 关系，共同标签越多的越靠前）
+2. 同城市优先
+3. 同城市不足 `limit` 时，补充其他城市的相似景点
+4. 若原景点无标签，返回同城市的热门景点
+
+**错误响应**：
+```json
+{ "code": 500, "message": "景点不存在", "data": null }
+```
 
 ---
 
@@ -737,11 +1163,49 @@ Authorization: Bearer {刚才获取的token}
 - ✅ 全部接口测试通过
 - ✅ 更新API接口文档
 
+### v1.3.0 (2026-02-17)
+- ✅ 完成城市搜索与选择功能（2.1功能）
+  - ✅ 获取热门城市列表（按热度排序，带景点数量）
+  - ✅ 搜索城市（支持城市名和省份模糊匹配）
+  - ✅ 获取城市详情（带景点数量统计）
+  - ✅ 获取所有城市列表
+  - ✅ 创建City实体类和CityResponse DTO
+  - ✅ 创建CityMapper、Service和Controller
+- ✅ 完成景点列表与筛选功能（2.2功能）
+  - ✅ 查询景点列表（分页显示）
+  - ✅ 按城市ID筛选景点
+  - ✅ 关键词搜索（名称或描述）
+  - ✅ 按标签筛选景点
+  - ✅ 多种排序方式（评分、收藏数、浏览数）
+  - ✅ 获取景点详情（自动增加浏览次数）
+  - ✅ 支持显示用户收藏状态
+  - ✅ JSON字段自动解析为List（images、tags）
+  - ✅ 关联查询城市名称
+  - ✅ 创建Attraction实体类和相关DTO
+  - ✅ 创建AttractionMapper、Service和Controller
+- ✅ 全部接口测试通过
+- ✅ 更新API接口文档
+
+### v1.4.0 (2026-02-18)
+- 完成基于偏好的智能推荐（2.3 功能）
+  - `GET /api/attraction/recommend` - 登录用户按偏好标签推荐，未登录按热度推荐
+  - 偏好不足时自动补充热门景点
+- 完成热门景点排行榜（2.5 功能）
+  - `GET /api/attraction/hot` - 支持全站或按城市，综合收藏数/评论数/评分/浏览数排序
+- 完成相似景点推荐（2.6 功能）
+  - `GET /api/attraction/{id}/similar` - 基于标签相似度，优先同城市
+- Bug 修复（第二轮）：
+  - 修复 `@PathVariable` 缺少显式参数名导致全部路径变量接口 500 报错
+  - 修复景点列表收藏状态 N+1 查询（改为批量查询）
+  - 修复分页 size 参数无限制（现限制 1-100）
+  - 修复景点详情 viewCount 返回旧值（先增加再查询）
+- 城市详情接口（`GET /api/city/{cityId}`）新增 `attractions` 字段（返回前 20 个景点）
+- 全部接口测试通过
+
 ### 待开发功能
-- ⏳ 城市与景点推荐模块
-- ⏳ 社交互动模块
+- ⏳ 社交互动模块（评论、点赞、足迹）
 - ⏳ 后台管理模块
-- ⏳ JWT 拦截器（接口鉴权）
+- ⏳ JWT 拦截器（接口鉴权，当前通过路径参数传递 userId）
 
 ---
 

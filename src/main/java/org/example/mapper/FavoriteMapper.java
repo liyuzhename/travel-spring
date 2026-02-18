@@ -9,6 +9,9 @@ import org.apache.ibatis.annotations.Select;
 import org.example.dto.FavoriteResponse;
 import org.example.entity.Favorite;
 
+import java.util.Collection;
+import java.util.Set;
+
 /**
  * 收藏Mapper
  */
@@ -31,4 +34,21 @@ public interface FavoriteMapper extends BaseMapper<Favorite> {
             "WHERE f.user_id = #{userId} " +
             "ORDER BY f.created_time DESC")
     IPage<FavoriteResponse> selectFavoritesByUserId(Page<FavoriteResponse> page, @Param("userId") Long userId);
+
+    /**
+     * 批量查询用户已收藏的景点ID集合
+     * @param userId 用户ID
+     * @param attractionIds 景点ID集合
+     * @return 已收藏的景点ID集合
+     */
+    @Select("<script>" +
+            "SELECT attraction_id FROM favorites " +
+            "WHERE user_id = #{userId} " +
+            "AND attraction_id IN " +
+            "<foreach item='id' collection='attractionIds' open='(' separator=',' close=')'>" +
+            "#{id}" +
+            "</foreach>" +
+            "</script>")
+    Set<Long> selectFavoritedAttractionIds(@Param("userId") Long userId,
+                                           @Param("attractionIds") Collection<Long> attractionIds);
 }

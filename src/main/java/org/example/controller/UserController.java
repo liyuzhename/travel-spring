@@ -41,7 +41,7 @@ public class UserController {
      * 这里暂时通过路径参数传递userId，后续可以通过JWT拦截器自动获取
      */
     @GetMapping("/info/{userId}")
-    public Result<UserInfoResponse> getUserInfo(@PathVariable Long userId) {
+    public Result<UserInfoResponse> getUserInfo(@PathVariable("userId") Long userId) {
         UserInfoResponse response = userService.getUserInfo(userId);
         return Result.success(response);
     }
@@ -52,7 +52,7 @@ public class UserController {
      */
     @PutMapping("/info/{userId}")
     public Result<UserInfoResponse> updateUserInfo(
-            @PathVariable Long userId,
+            @PathVariable("userId") Long userId,
             @Valid @RequestBody UserUpdateRequest request) {
         UserInfoResponse response = userService.updateUserInfo(userId, request);
         return Result.success(response, "更新个人信息成功");

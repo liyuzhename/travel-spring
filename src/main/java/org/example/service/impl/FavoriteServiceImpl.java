@@ -15,6 +15,10 @@ import org.example.service.FavoriteService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Set;
+
 /**
  * 收藏服务实现类
  */
@@ -149,5 +153,13 @@ public class FavoriteServiceImpl implements FavoriteService {
         wrapper.eq(Favorite::getUserId, userId)
                 .eq(Favorite::getAttractionId, attractionId);
         return favoriteMapper.selectCount(wrapper) > 0;
+    }
+
+    @Override
+    public Set<Long> batchGetFavoritedIds(Long userId, Collection<Long> attractionIds) {
+        if (userId == null || attractionIds == null || attractionIds.isEmpty()) {
+            return Collections.emptySet();
+        }
+        return favoriteMapper.selectFavoritedAttractionIds(userId, attractionIds);
     }
 }
