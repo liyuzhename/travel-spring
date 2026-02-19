@@ -1,0 +1,923 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< org.example:travel >-------------------------
+[INFO] Building travel 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.0:run (default-cli) > test-compile @ travel >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ travel ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ travel ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ travel ---
+[INFO] skip non existing resourceDirectory d:\travel\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ travel ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< spring-boot:3.2.0:run (default-cli) < test-compile @ travel <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.0:run (default-cli) @ travel ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2026-02-19 22:54:53.906 [main] INFO  org.example.TravelSocialApplication - Starting TravelSocialApplication using Java 21.0.4 with PID 37300 (D:\travel\target\classes started by lenovo in d:\travel)
+2026-02-19 22:54:53.909 [main] INFO  org.example.TravelSocialApplication - No active profile set, falling back to 1 default profile: "default"
+2026-02-19 22:54:54.899 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2026-02-19 22:54:54.905 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2026-02-19 22:54:54.916 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-19 22:54:54.916 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-02-19 22:54:54.974 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /192.168.1.111 network interface 
+Get network interface info: name:wireless_32768 (Intel(R) Wi-Fi 6E AX211 160MHz)
+Initialization Sequence datacenterId:15 workerId:11
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.9 
+2026-02-19 22:54:55.845 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-02-19 22:54:55.873 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.722 s
+[INFO] Finished at: 2026-02-19T22:54:55+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.2.0:run (default-cli) on project travel: Process terminated with exit code: 1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< org.example:travel >-------------------------
+[INFO] Building travel 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.0:run (default-cli) > test-compile @ travel >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ travel ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ travel ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ travel ---
+[INFO] skip non existing resourceDirectory d:\travel\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ travel ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< spring-boot:3.2.0:run (default-cli) < test-compile @ travel <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.0:run (default-cli) @ travel ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2026-02-19 22:57:28.599 [main] INFO  org.example.TravelSocialApplication - Starting TravelSocialApplication using Java 21.0.4 with PID 58316 (D:\travel\target\classes started by lenovo in d:\travel)
+2026-02-19 22:57:28.601 [main] INFO  org.example.TravelSocialApplication - No active profile set, falling back to 1 default profile: "default"
+2026-02-19 22:57:29.537 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+2026-02-19 22:57:29.541 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+2026-02-19 22:57:29.550 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-19 22:57:29.551 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-02-19 22:57:29.597 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /192.168.1.111 network interface 
+Get network interface info: name:wireless_32768 (Intel(R) Wi-Fi 6E AX211 160MHz)
+Initialization Sequence datacenterId:15 workerId:17
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.9 
+2026-02-19 22:57:30.423 [main] INFO  org.example.TravelSocialApplication - Started TravelSocialApplication in 2.146 seconds (process running for 2.424)
+2026-02-19 22:57:57.616 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-19 22:57:57.641 [http-nio-8080-exec-1] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表，关键词: null, 状态: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@585cc9e1] was not registered for synchronization because synchronization is not active
+2026-02-19 22:57:57.759 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-19 22:57:57.888 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1
+2026-02-19 22:57:57.889 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@1274489218 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM users u WHERE u.deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT u.id, u.username, u.nickname, u.avatar, u.email, u.phone, u.gender, u.status, u.created_time, (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.deleted = 0) AS comment_count, (SELECT COUNT(*) FROM favorites f WHERE f.user_id = u.id) AS favorite_count FROM users u WHERE u.deleted = 0 ORDER BY u.created_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, username, nickname, avatar, email, phone, gender, status, created_time, comment_count, favorite_count
+<==        Row: 10, bugtest001, BugTest, null, bugtest001@test.com, null, 0, 1, 2026-02-19 00:28:17, 0, 1
+<==        Row: 7, user, user1, https://img.touxiangkong.com/uploads/allimg/2019062612/hwnlljb4y30.jpg, 123456@163.com, 13812345678, 1, 1, 2026-02-16 20:14:54, 0, 0
+<==        Row: 6, testuser2026, Updated Nickname, https://example.com/avatar.jpg, testuser2026@example.com, 13800000001, 1, 1, 2026-02-16 18:43:42, 0, 3
+<==        Row: 5, zhangxy6, zhang, null, zhang@163.com, 13810000000, 2, 1, 2026-02-16 14:35:16, 1, 0
+<==        Row: 4, sunxx6, sun, null, sun@163.com, 13800000000, 0, 1, 2026-02-16 11:19:05, 0, 0
+<==        Row: 3, liyz6, laity, https://tse3.mm.bing.net/th/id/OIP.PeOdAcxpeHMFymxVBJ6ktQAAAA?cb=defcache2&defcache=1&rs=1&pid=ImgDetMain&o=7&rm=3, liyuzhe20040208@163.com, 15122880408, 1, 1, 2026-02-15 22:57:40, 0, 2
+<==        Row: 1, admin, ����Ա, null, admin@travel.com, 13800138000, 1, 1, 2026-02-15 14:16:18, 1, 0
+<==        Row: 2, test_user, �����û�, null, test@travel.com, 13900139000, 2, 1, 2026-02-15 14:16:18, 2, 0
+<==      Total: 8
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@585cc9e1]
+2026-02-19 22:57:57.953 [http-nio-8080-exec-1] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表成功，总数: 8
+2026-02-19 22:58:07.399 [http-nio-8080-exec-2] INFO  org.example.service.impl.AdminServiceImpl - 后台新增景点，名称: Admin_Test_Attraction
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+JDBC Connection [HikariProxyConnection@1456187877 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 1, ����, ������, <<BLOB>>, https://picsum.photos/600/400?random=1, 100, 2026-02-15 14:16:18, 2026-02-18 13:57:50, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d] from current transaction
+==>  Preparing: INSERT INTO attractions ( city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 1(Long), Admin_Test_Attraction(String), Created by admin test(String), ["https://pic.example.com/1.jpg"](String), ["test","nature"](String), 4.2(BigDecimal), Test Road 100(String), 08:00-17:00(String), 50 CNY(String), 0(Integer), 0(Integer), 0(Integer), 2026-02-19T22:58:07.408349500(LocalDateTime), 2026-02-19T22:58:07.409373200(LocalDateTime)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+2026-02-19 22:58:07.419 [http-nio-8080-exec-2] INFO  org.example.service.impl.AdminServiceImpl - 后台新增景点成功，ID: 55
+2026-02-19 22:58:07.419 [http-nio-8080-exec-2] INFO  org.example.service.impl.AttractionServiceImpl - 获取景点详情，景点ID: 55, 用户ID: null
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d] from current transaction
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 55(Long)
+<==    Columns: id, city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time, deleted
+<==        Row: 55, 1, Admin_Test_Attraction, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.20, Test Road 100, 08:00-17:00, 50 CNY, 0, 0, 0, 2026-02-19 22:58:07, 2026-02-19 22:58:07, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d] from current transaction
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE id IN ( ? ) AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 1, ����, ������, <<BLOB>>, https://picsum.photos/600/400?random=1, 100, 2026-02-15 14:16:18, 2026-02-18 13:57:50, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+2026-02-19 22:58:07.428 [http-nio-8080-exec-2] INFO  org.example.service.impl.AttractionServiceImpl - 获取景点详情成功，景点: Admin_Test_Attraction
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3a0aee4d]
+2026-02-19 22:58:07.486 [http-nio-8080-exec-6] INFO  org.example.service.impl.AdminServiceImpl - 后台编辑景点，ID: 55
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+JDBC Connection [HikariProxyConnection@2009077724 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 55(Long)
+<==    Columns: id, city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time, deleted
+<==        Row: 55, 1, Admin_Test_Attraction, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.20, Test Road 100, 08:00-17:00, 50 CNY, 0, 0, 0, 2026-02-19 22:58:07, 2026-02-19 22:58:07, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f] from current transaction
+==>  Preparing: UPDATE attractions SET city_id=?, name=?, description=?, images=?, tags=?, rating=?, address=?, opening_hours=?, ticket_price=?, view_count=?, collect_count=?, comment_count=?, created_time=?, updated_time=? WHERE id=? AND deleted=0
+==> Parameters: 1(Long), Admin_Test_Attraction_Updated(String), Updated description(String), ["https://pic.example.com/1.jpg"](String), ["test","history","family"](String), 4.20(BigDecimal), Test Road 100(String), 08:00-17:00(String), 50 CNY(String), 0(Integer), 0(Integer), 0(Integer), 2026-02-19T22:58:07(LocalDateTime), 2026-02-19T22:58:07(LocalDateTime), 55(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+2026-02-19 22:58:07.506 [http-nio-8080-exec-6] INFO  org.example.service.impl.AdminServiceImpl - 后台编辑景点成功，ID: 55
+2026-02-19 22:58:07.506 [http-nio-8080-exec-6] INFO  org.example.service.impl.AttractionServiceImpl - 获取景点详情，景点ID: 55, 用户ID: null
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f] from current transaction
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 55(Long)
+<==    Columns: id, city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time, deleted
+<==        Row: 55, 1, Admin_Test_Attraction_Updated, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.20, Test Road 100, 08:00-17:00, 50 CNY, 0, 0, 0, 2026-02-19 22:58:07, 2026-02-19 22:58:07, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f] from current transaction
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE id IN ( ? ) AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 1, ����, ������, <<BLOB>>, https://picsum.photos/600/400?random=1, 100, 2026-02-15 14:16:18, 2026-02-18 13:57:50, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+2026-02-19 22:58:07.511 [http-nio-8080-exec-6] INFO  org.example.service.impl.AttractionServiceImpl - 获取景点详情成功，景点: Admin_Test_Attraction_Updated
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2632ff8f]
+2026-02-19 22:58:07.523 [http-nio-8080-exec-8] INFO  org.example.service.impl.AdminServiceImpl - 后台编辑景点，ID: 999999
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@360633fe]
+JDBC Connection [HikariProxyConnection@1023301774 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 999999(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@360633fe]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@360633fe]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@360633fe]
+2026-02-19 22:58:07.539 [http-nio-8080-exec-5] INFO  org.example.service.impl.AdminServiceImpl - 后台新增城市，名称: AdminTestCity
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082]
+JDBC Connection [HikariProxyConnection@691401477 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE deleted=0 AND (city_name = ?)
+==> Parameters: AdminTestCity(String)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082] from current transaction
+==>  Preparing: INSERT INTO cities ( city_name, province, description, cover_image, hot_score, created_time, updated_time ) VALUES ( ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: AdminTestCity(String), TestProvince(String), Test city created by admin(String), https://pic.example.com/city.jpg(String), 50(Integer), 2026-02-19T22:58:07.555512400(LocalDateTime), 2026-02-19T22:58:07.555512400(LocalDateTime)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082]
+2026-02-19 22:58:07.558 [http-nio-8080-exec-5] INFO  org.example.service.impl.AdminServiceImpl - 后台新增城市成功，ID: 9
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM attractions WHERE deleted=0 AND (city_id = ?)
+==> Parameters: 9(Long)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e2a0082]
+2026-02-19 22:58:07.575 [http-nio-8080-exec-3] INFO  org.example.service.impl.AdminServiceImpl - 后台新增城市，名称: AdminTestCity
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18e7d4b9]
+JDBC Connection [HikariProxyConnection@304070601 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE deleted=0 AND (city_name = ?)
+==> Parameters: AdminTestCity(String)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 9, AdminTestCity, TestProvince, <<BLOB>>, https://pic.example.com/city.jpg, 50, 2026-02-19 22:58:08, 2026-02-19 22:58:08, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18e7d4b9]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18e7d4b9]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18e7d4b9]
+2026-02-19 22:58:07.585 [http-nio-8080-exec-7] INFO  org.example.service.impl.AdminServiceImpl - 后台编辑城市，ID: 9
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0]
+JDBC Connection [HikariProxyConnection@486351520 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE id=? AND deleted=0
+==> Parameters: 9(Long)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 9, AdminTestCity, TestProvince, <<BLOB>>, https://pic.example.com/city.jpg, 50, 2026-02-19 22:58:08, 2026-02-19 22:58:08, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0] from current transaction
+==>  Preparing: UPDATE cities SET city_name=?, province=?, description=?, cover_image=?, hot_score=?, created_time=?, updated_time=? WHERE id=? AND deleted=0
+==> Parameters: AdminTestCity(String), TestProvince(String), Updated city description(String), https://pic.example.com/city.jpg(String), 88(Integer), 2026-02-19T22:58:08(LocalDateTime), 2026-02-19T22:58:08(LocalDateTime), 9(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0]
+2026-02-19 22:58:07.591 [http-nio-8080-exec-7] INFO  org.example.service.impl.AdminServiceImpl - 后台编辑城市成功，ID: 9
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM attractions WHERE deleted=0 AND (city_id = ?)
+==> Parameters: 9(Long)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@160549d0]
+2026-02-19 22:58:07.605 [http-nio-8080-exec-4] INFO  org.example.service.impl.AdminServiceImpl - 后台删除城市，ID: 9
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd]
+JDBC Connection [HikariProxyConnection@1243036861 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE id=? AND deleted=0
+==> Parameters: 9(Long)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 9, AdminTestCity, TestProvince, <<BLOB>>, https://pic.example.com/city.jpg, 88, 2026-02-19 22:58:08, 2026-02-19 22:58:08, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM attractions WHERE deleted=0 AND (city_id = ?)
+==> Parameters: 9(Long)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd] from current transaction
+==>  Preparing: UPDATE cities SET updated_time=?, deleted=1 WHERE id=? AND deleted=0
+==> Parameters: 2026-02-19T22:58:07.615181(LocalDateTime), 9(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd]
+2026-02-19 22:58:07.618 [http-nio-8080-exec-4] INFO  org.example.service.impl.AdminServiceImpl - 后台删除城市成功，ID: 9
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40ef57cd]
+2026-02-19 22:58:07.627 [http-nio-8080-exec-9] INFO  org.example.service.impl.AdminServiceImpl - 后台删除城市，ID: 1
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23eee76c]
+JDBC Connection [HikariProxyConnection@689343516 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 1, ����, ������, <<BLOB>>, https://picsum.photos/600/400?random=1, 100, 2026-02-15 14:16:18, 2026-02-18 13:57:50, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23eee76c]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23eee76c] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM attractions WHERE deleted=0 AND (city_id = ?)
+==> Parameters: 1(Long)
+<==    Columns: total
+<==        Row: 14
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23eee76c]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23eee76c]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23eee76c]
+2026-02-19 22:58:07.638 [http-nio-8080-exec-10] INFO  org.example.service.impl.AdminServiceImpl - 后台删除景点，ID: 55
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bcfa63]
+JDBC Connection [HikariProxyConnection@222597395 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 55(Long)
+<==    Columns: id, city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time, deleted
+<==        Row: 55, 1, Admin_Test_Attraction_Updated, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.20, Test Road 100, 08:00-17:00, 50 CNY, 0, 0, 0, 2026-02-19 22:58:07, 2026-02-19 22:58:07, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bcfa63]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bcfa63] from current transaction
+==>  Preparing: UPDATE attractions SET updated_time=?, deleted=1 WHERE id=? AND deleted=0
+==> Parameters: 2026-02-19T22:58:07.640459(LocalDateTime), 55(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bcfa63]
+2026-02-19 22:58:07.642 [http-nio-8080-exec-10] INFO  org.example.service.impl.AdminServiceImpl - 后台删除景点成功，ID: 55
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bcfa63]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bcfa63]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bcfa63]
+2026-02-19 22:58:07.653 [http-nio-8080-exec-1] INFO  org.example.service.impl.AdminServiceImpl - 后台删除景点，ID: 55
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42ffa4ac]
+JDBC Connection [HikariProxyConnection@810838348 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 55(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42ffa4ac]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42ffa4ac]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42ffa4ac]
+2026-02-19 22:58:07.661 [http-nio-8080-exec-2] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表，关键词: null, 状态: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@271a0d96] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@992680023 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM users u WHERE u.deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT u.id, u.username, u.nickname, u.avatar, u.email, u.phone, u.gender, u.status, u.created_time, (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.deleted = 0) AS comment_count, (SELECT COUNT(*) FROM favorites f WHERE f.user_id = u.id) AS favorite_count FROM users u WHERE u.deleted = 0 ORDER BY u.created_time DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, username, nickname, avatar, email, phone, gender, status, created_time, comment_count, favorite_count
+<==        Row: 10, bugtest001, BugTest, null, bugtest001@test.com, null, 0, 1, 2026-02-19 00:28:17, 0, 1
+<==        Row: 7, user, user1, https://img.touxiangkong.com/uploads/allimg/2019062612/hwnlljb4y30.jpg, 123456@163.com, 13812345678, 1, 1, 2026-02-16 20:14:54, 0, 0
+<==        Row: 6, testuser2026, Updated Nickname, https://example.com/avatar.jpg, testuser2026@example.com, 13800000001, 1, 1, 2026-02-16 18:43:42, 0, 3
+<==        Row: 5, zhangxy6, zhang, null, zhang@163.com, 13810000000, 2, 1, 2026-02-16 14:35:16, 1, 0
+<==        Row: 4, sunxx6, sun, null, sun@163.com, 13800000000, 0, 1, 2026-02-16 11:19:05, 0, 0
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@271a0d96]
+2026-02-19 22:58:07.673 [http-nio-8080-exec-2] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表成功，总数: 8
+2026-02-19 22:58:07.680 [http-nio-8080-exec-6] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表，关键词: user, 状态: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12f8bb5] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1674121942 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM users u WHERE u.deleted = 0 AND (u.username LIKE CONCAT('%', ?, '%') OR u.nickname LIKE CONCAT('%', ?, '%') OR u.email LIKE CONCAT('%', ?, '%') OR u.phone LIKE CONCAT('%', ?, '%'))
+==> Parameters: user(String), user(String), user(String), user(String)
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT u.id, u.username, u.nickname, u.avatar, u.email, u.phone, u.gender, u.status, u.created_time, (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.deleted = 0) AS comment_count, (SELECT COUNT(*) FROM favorites f WHERE f.user_id = u.id) AS favorite_count FROM users u WHERE u.deleted = 0 AND (u.username LIKE CONCAT('%', ?, '%') OR u.nickname LIKE CONCAT('%', ?, '%') OR u.email LIKE CONCAT('%', ?, '%') OR u.phone LIKE CONCAT('%', ?, '%')) ORDER BY u.created_time DESC LIMIT ?
+==> Parameters: user(String), user(String), user(String), user(String), 5(Long)
+<==    Columns: id, username, nickname, avatar, email, phone, gender, status, created_time, comment_count, favorite_count
+<==        Row: 7, user, user1, https://img.touxiangkong.com/uploads/allimg/2019062612/hwnlljb4y30.jpg, 123456@163.com, 13812345678, 1, 1, 2026-02-16 20:14:54, 0, 0
+<==        Row: 6, testuser2026, Updated Nickname, https://example.com/avatar.jpg, testuser2026@example.com, 13800000001, 1, 1, 2026-02-16 18:43:42, 0, 3
+<==        Row: 2, test_user, �����û�, null, test@travel.com, 13900139000, 2, 1, 2026-02-15 14:16:18, 2, 0
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12f8bb5]
+2026-02-19 22:58:07.699 [http-nio-8080-exec-6] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表成功，总数: 3
+2026-02-19 22:58:07.703 [http-nio-8080-exec-8] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表，关键词: null, 状态: 1
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@664b4f28] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@885034476 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM users u WHERE u.deleted = 0 AND u.status = ?
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT u.id, u.username, u.nickname, u.avatar, u.email, u.phone, u.gender, u.status, u.created_time, (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.deleted = 0) AS comment_count, (SELECT COUNT(*) FROM favorites f WHERE f.user_id = u.id) AS favorite_count FROM users u WHERE u.deleted = 0 AND u.status = ? ORDER BY u.created_time DESC LIMIT ?
+==> Parameters: 1(Integer), 5(Long)
+<==    Columns: id, username, nickname, avatar, email, phone, gender, status, created_time, comment_count, favorite_count
+<==        Row: 10, bugtest001, BugTest, null, bugtest001@test.com, null, 0, 1, 2026-02-19 00:28:17, 0, 1
+<==        Row: 7, user, user1, https://img.touxiangkong.com/uploads/allimg/2019062612/hwnlljb4y30.jpg, 123456@163.com, 13812345678, 1, 1, 2026-02-16 20:14:54, 0, 0
+<==        Row: 6, testuser2026, Updated Nickname, https://example.com/avatar.jpg, testuser2026@example.com, 13800000001, 1, 1, 2026-02-16 18:43:42, 0, 3
+<==        Row: 5, zhangxy6, zhang, null, zhang@163.com, 13810000000, 2, 1, 2026-02-16 14:35:16, 1, 0
+<==        Row: 4, sunxx6, sun, null, sun@163.com, 13800000000, 0, 1, 2026-02-16 11:19:05, 0, 0
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@664b4f28]
+2026-02-19 22:58:07.718 [http-nio-8080-exec-8] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户列表成功，总数: 8
+2026-02-19 22:58:07.722 [http-nio-8080-exec-5] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户行为统计，用户ID: 1
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5d39fcdb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@754894219 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT u.id, u.username, u.nickname, u.avatar, u.email, u.phone, u.gender, u.status, u.created_time, (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.deleted = 0) AS comment_count, (SELECT COUNT(*) FROM favorites f WHERE f.user_id = u.id) AS favorite_count FROM users u WHERE u.id = ? AND u.deleted = 0
+==> Parameters: 1(Long)
+<==    Columns: id, username, nickname, avatar, email, phone, gender, status, created_time, comment_count, favorite_count
+<==        Row: 1, admin, ����Ա, null, admin@travel.com, 13800138000, 1, 1, 2026-02-15 14:16:18, 1, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5d39fcdb]
+2026-02-19 22:58:07.733 [http-nio-8080-exec-3] INFO  org.example.service.impl.AdminServiceImpl - 后台修改用户状态，用户ID: 2, 目标状态: 0
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@337c1732]
+JDBC Connection [HikariProxyConnection@1342180418 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,username,password,email,phone,nickname,avatar,gender,signature,status,created_time,updated_time,deleted FROM users WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, email, phone, nickname, avatar, gender, signature, status, created_time, updated_time, deleted
+<==        Row: 2, test_user, $2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH, test@travel.com, 13900139000, �����û�, null, 2, null, 1, 2026-02-15 14:16:18, 2026-02-15 14:16:18, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@337c1732]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@337c1732] from current transaction
+==>  Preparing: UPDATE users SET username=?, password=?, email=?, phone=?, nickname=?, gender=?, status=?, created_time=?, updated_time=? WHERE id=? AND deleted=0
+==> Parameters: test_user(String), $2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH(String), test@travel.com(String), 13900139000(String), �����û�(String), 2(Integer), 0(Integer), 2026-02-15T14:16:18(LocalDateTime), 2026-02-15T14:16:18(LocalDateTime), 2(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@337c1732]
+2026-02-19 22:58:07.738 [http-nio-8080-exec-3] INFO  org.example.service.impl.AdminServiceImpl - 后台修改用户状态成功，用户ID: 2, 状态: 禁用
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@337c1732]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@337c1732]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@337c1732]
+2026-02-19 22:58:07.784 [http-nio-8080-exec-7] INFO  org.example.service.impl.UserServiceImpl - 用户登录尝试，账号: user2
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@724659cc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@416951946 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,email,phone,nickname,avatar,gender,signature,status,created_time,updated_time,deleted FROM users WHERE deleted=0 AND ((username = ? OR email = ? OR phone = ?))
+==> Parameters: user2(String), user2(String), user2(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@724659cc]
+2026-02-19 22:58:07.788 [http-nio-8080-exec-7] WARN  org.example.service.impl.UserServiceImpl - 登录失败：账号不存在 - user2
+2026-02-19 22:58:07.794 [http-nio-8080-exec-4] INFO  org.example.service.impl.AdminServiceImpl - 后台修改用户状态，用户ID: 2, 目标状态: 1
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cabe1de]
+JDBC Connection [HikariProxyConnection@550410473 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,username,password,email,phone,nickname,avatar,gender,signature,status,created_time,updated_time,deleted FROM users WHERE id=? AND deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, email, phone, nickname, avatar, gender, signature, status, created_time, updated_time, deleted
+<==        Row: 2, test_user, $2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH, test@travel.com, 13900139000, �����û�, null, 2, null, 0, 2026-02-15 14:16:18, 2026-02-15 14:16:18, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cabe1de]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cabe1de] from current transaction
+==>  Preparing: UPDATE users SET username=?, password=?, email=?, phone=?, nickname=?, gender=?, status=?, created_time=?, updated_time=? WHERE id=? AND deleted=0
+==> Parameters: test_user(String), $2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH(String), test@travel.com(String), 13900139000(String), �����û�(String), 2(Integer), 1(Integer), 2026-02-15T14:16:18(LocalDateTime), 2026-02-15T14:16:18(LocalDateTime), 2(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cabe1de]
+2026-02-19 22:58:07.799 [http-nio-8080-exec-4] INFO  org.example.service.impl.AdminServiceImpl - 后台修改用户状态成功，用户ID: 2, 状态: 启用
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cabe1de]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cabe1de]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cabe1de]
+2026-02-19 22:58:07.811 [http-nio-8080-exec-9] INFO  org.example.service.impl.AdminServiceImpl - 后台修改用户状态，用户ID: 1, 目标状态: 9
+2026-02-19 22:58:07.815 [http-nio-8080-exec-10] INFO  org.example.service.impl.AdminServiceImpl - 后台查询用户行为统计，用户ID: 999999
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@79c4e78f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1352740269 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT u.id, u.username, u.nickname, u.avatar, u.email, u.phone, u.gender, u.status, u.created_time, (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id AND c.deleted = 0) AS comment_count, (SELECT COUNT(*) FROM favorites f WHERE f.user_id = u.id) AS favorite_count FROM users u WHERE u.id = ? AND u.deleted = 0
+==> Parameters: 999999(Long)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@79c4e78f]
+2026-02-19 22:58:07.823 [http-nio-8080-exec-1] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表，景点ID: null, 用户ID: null, 关键词: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@499ff3cd] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1340537343 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM comments c WHERE c.deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 4
+<==      Total: 1
+==>  Preparing: SELECT c.id, c.user_id, c.attraction_id, c.content, c.parent_id, c.likes, c.created_time, u.nickname AS user_nickname, u.avatar AS user_avatar, a.name AS attraction_name FROM comments c LEFT JOIN users u ON c.user_id = u.id AND u.deleted = 0 LEFT JOIN attractions a ON c.attraction_id = a.id AND a.deleted = 0 WHERE c.deleted = 0 ORDER BY c.created_time DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, user_id, attraction_id, content, parent_id, likes, created_time, user_nickname, user_avatar, attraction_name
+<==        Row: 6, 5, 31, <<BLOB>>, 5, 0, 2026-02-19 21:25:59, zhang, null, �ú�԰
+<==        Row: 4, 1, 51, <<BLOB>>, 0, 0, 2026-02-19 19:13:20, ����Ա, null, Muslim Quarter
+<==        Row: 3, 2, 51, <<BLOB>>, 1, 0, 2026-02-19 19:13:20, �����û�, null, Muslim Quarter
+<==        Row: 2, 2, 51, <<BLOB>>, 0, 0, 2026-02-19 19:13:20, �����û�, null, Muslim Quarter
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@499ff3cd]
+2026-02-19 22:58:07.833 [http-nio-8080-exec-1] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表成功，总数: 4
+2026-02-19 22:58:07.839 [http-nio-8080-exec-2] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表，景点ID: 51, 用户ID: null, 关键词: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f479323] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1180549280 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM comments c WHERE c.deleted = 0 AND c.attraction_id = ?
+==> Parameters: 51(Long)
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT c.id, c.user_id, c.attraction_id, c.content, c.parent_id, c.likes, c.created_time, u.nickname AS user_nickname, u.avatar AS user_avatar, a.name AS attraction_name FROM comments c LEFT JOIN users u ON c.user_id = u.id AND u.deleted = 0 LEFT JOIN attractions a ON c.attraction_id = a.id AND a.deleted = 0 WHERE c.deleted = 0 AND c.attraction_id = ? ORDER BY c.created_time DESC LIMIT ?
+==> Parameters: 51(Long), 10(Long)
+<==    Columns: id, user_id, attraction_id, content, parent_id, likes, created_time, user_nickname, user_avatar, attraction_name
+<==        Row: 2, 2, 51, <<BLOB>>, 0, 0, 2026-02-19 19:13:20, �����û�, null, Muslim Quarter
+<==        Row: 3, 2, 51, <<BLOB>>, 1, 0, 2026-02-19 19:13:20, �����û�, null, Muslim Quarter
+<==        Row: 4, 1, 51, <<BLOB>>, 0, 0, 2026-02-19 19:13:20, ����Ա, null, Muslim Quarter
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f479323]
+2026-02-19 22:58:07.845 [http-nio-8080-exec-2] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表成功，总数: 3
+2026-02-19 22:58:07.849 [http-nio-8080-exec-6] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表，景点ID: null, 用户ID: 1, 关键词: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fba151] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@694720832 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM comments c WHERE c.deleted = 0 AND c.user_id = ?
+==> Parameters: 1(Long)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT c.id, c.user_id, c.attraction_id, c.content, c.parent_id, c.likes, c.created_time, u.nickname AS user_nickname, u.avatar AS user_avatar, a.name AS attraction_name FROM comments c LEFT JOIN users u ON c.user_id = u.id AND u.deleted = 0 LEFT JOIN attractions a ON c.attraction_id = a.id AND a.deleted = 0 WHERE c.deleted = 0 AND c.user_id = ? ORDER BY c.created_time DESC LIMIT ?
+==> Parameters: 1(Long), 10(Long)
+<==    Columns: id, user_id, attraction_id, content, parent_id, likes, created_time, user_nickname, user_avatar, attraction_name
+<==        Row: 4, 1, 51, <<BLOB>>, 0, 0, 2026-02-19 19:13:20, ����Ա, null, Muslim Quarter
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fba151]
+2026-02-19 22:58:07.855 [http-nio-8080-exec-6] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表成功，总数: 1
+2026-02-19 22:58:07.859 [http-nio-8080-exec-8] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表，景点ID: null, 用户ID: null, 关键词: nice
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24bac825] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@346398387 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM comments c WHERE c.deleted = 0 AND c.content LIKE CONCAT('%', ?, '%')
+==> Parameters: nice(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT c.id, c.user_id, c.attraction_id, c.content, c.parent_id, c.likes, c.created_time, u.nickname AS user_nickname, u.avatar AS user_avatar, a.name AS attraction_name FROM comments c LEFT JOIN users u ON c.user_id = u.id AND u.deleted = 0 LEFT JOIN attractions a ON c.attraction_id = a.id AND a.deleted = 0 WHERE c.deleted = 0 AND c.content LIKE CONCAT('%', ?, '%') ORDER BY c.created_time DESC LIMIT ?
+==> Parameters: nice(String), 5(Long)
+<==    Columns: id, user_id, attraction_id, content, parent_id, likes, created_time, user_nickname, user_avatar, attraction_name
+<==        Row: 4, 1, 51, <<BLOB>>, 0, 0, 2026-02-19 19:13:20, ����Ա, null, Muslim Quarter
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24bac825]
+2026-02-19 22:58:07.866 [http-nio-8080-exec-8] INFO  org.example.service.impl.AdminServiceImpl - 后台查询评论列表成功，总数: 1
+2026-02-19 22:58:07.877 [http-nio-8080-exec-5] INFO  org.example.service.impl.CommentServiceImpl - 用户1发表评论，景点ID: 51, parentId: 0
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+JDBC Connection [HikariProxyConnection@1437490520 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,username,password,email,phone,nickname,avatar,gender,signature,status,created_time,updated_time,deleted FROM users WHERE id=? AND deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, email, phone, nickname, avatar, gender, signature, status, created_time, updated_time, deleted
+<==        Row: 1, admin, $2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH, admin@travel.com, 13800138000, ����Ա, null, 1, null, 1, 2026-02-15 14:16:18, 2026-02-15 14:16:18, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4] from current transaction
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 51(Long)
+<==    Columns: id, city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time, deleted
+<==        Row: 51, 5, Muslim Quarter, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.64, Lianhu District, Xian, 24 hours, Free, 0, 0, 3, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4] from current transaction
+==>  Preparing: INSERT INTO comments ( user_id, attraction_id, content, parent_id, likes, created_time, updated_time ) VALUES ( ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 1(Long), 51(Long), Admin will delete this comment(String), 0(Long), 0(Integer), 2026-02-19T22:58:07.881521700(LocalDateTime), 2026-02-19T22:58:07.881521700(LocalDateTime)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4] from current transaction
+==>  Preparing: UPDATE attractions SET city_id=?, name=?, description=?, images=?, tags=?, rating=?, address=?, opening_hours=?, ticket_price=?, view_count=?, collect_count=?, comment_count=?, created_time=?, updated_time=? WHERE id=? AND deleted=0
+==> Parameters: 5(Long), Muslim Quarter(String), Historic Muslim neighborhood(String), ["https://picsum.photos/400/300?random=20"](String), ["food", "culture", "shopping"](String), 4.64(BigDecimal), Lianhu District, Xian(String), 24 hours(String), Free(String), 0(Integer), 0(Integer), 4(Integer), 2026-02-18T13:57:50(LocalDateTime), 2026-02-18T13:57:50(LocalDateTime), 51(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+2026-02-19 22:58:07.886 [http-nio-8080-exec-5] INFO  org.example.service.impl.CommentServiceImpl - 评论发表成功，评论ID: 10
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1480f7f4]
+2026-02-19 22:58:07.898 [http-nio-8080-exec-3] INFO  org.example.service.impl.AdminServiceImpl - 后台删除评论，评论ID: 10
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+JDBC Connection [HikariProxyConnection@789109875 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,user_id,attraction_id,content,parent_id,likes,created_time,updated_time,deleted FROM comments WHERE id=? AND deleted=0
+==> Parameters: 10(Long)
+<==    Columns: id, user_id, attraction_id, content, parent_id, likes, created_time, updated_time, deleted
+<==        Row: 10, 1, 51, <<BLOB>>, 0, 0, 2026-02-19 22:58:08, 2026-02-19 22:58:08, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53] from current transaction
+==>  Preparing: UPDATE comments SET updated_time=?, deleted=1 WHERE id=? AND deleted=0
+==> Parameters: 2026-02-19T22:58:07.901292500(LocalDateTime), 10(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53] from current transaction
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE id=? AND deleted=0
+==> Parameters: 51(Long)
+<==    Columns: id, city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time, deleted
+<==        Row: 51, 5, Muslim Quarter, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.64, Lianhu District, Xian, 24 hours, Free, 0, 0, 4, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53] from current transaction
+==>  Preparing: UPDATE attractions SET city_id=?, name=?, description=?, images=?, tags=?, rating=?, address=?, opening_hours=?, ticket_price=?, view_count=?, collect_count=?, comment_count=?, created_time=?, updated_time=? WHERE id=? AND deleted=0
+==> Parameters: 5(Long), Muslim Quarter(String), Historic Muslim neighborhood(String), ["https://picsum.photos/400/300?random=20"](String), ["food", "culture", "shopping"](String), 4.64(BigDecimal), Lianhu District, Xian(String), 24 hours(String), Free(String), 0(Integer), 0(Integer), 3(Integer), 2026-02-18T13:57:50(LocalDateTime), 2026-02-18T13:57:50(LocalDateTime), 51(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+2026-02-19 22:58:07.906 [http-nio-8080-exec-3] INFO  org.example.service.impl.AdminServiceImpl - 后台删除评论成功，评论ID: 10
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e39d53]
+2026-02-19 22:58:07.917 [http-nio-8080-exec-7] INFO  org.example.service.impl.AdminServiceImpl - 后台删除评论，评论ID: 999999
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18609758]
+JDBC Connection [HikariProxyConnection@298843712 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will be managed by Spring
+==>  Preparing: SELECT id,user_id,attraction_id,content,parent_id,likes,created_time,updated_time,deleted FROM comments WHERE id=? AND deleted=0
+==> Parameters: 999999(Long)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18609758]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18609758]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18609758]
+2026-02-19 22:58:07.924 [http-nio-8080-exec-4] INFO  org.example.service.impl.AdminServiceImpl - 后台获取数据统计
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7afb1474] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@984077912 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 8
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7afb1474]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@145d94be] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@916945653 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM attractions WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 51
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@145d94be]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@51b9c75] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2098921484 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@51b9c75]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@712ae9ec] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@671824776 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 6
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@712ae9ec]
+2026-02-19 22:58:07.936 [http-nio-8080-exec-4] INFO  org.example.service.impl.AttractionServiceImpl - 获取热门景点排行榜，城市ID: null, 数量: 10
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4b05b4d4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@683608241 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT id,city_id,name,description,images,tags,rating,address,opening_hours,ticket_price,view_count,collect_count,comment_count,created_time,updated_time,deleted FROM attractions WHERE deleted=0 ORDER BY collect_count DESC,comment_count DESC,rating DESC,view_count DESC LIMIT 10
+==> Parameters: 
+<==    Columns: id, city_id, name, description, images, tags, rating, address, opening_hours, ticket_price, view_count, collect_count, comment_count, created_time, updated_time, deleted
+<==        Row: 51, 5, Muslim Quarter, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.64, Lianhu District, Xian, 24 hours, Free, 0, 0, 3, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==        Row: 31, 1, �ú�԰, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.70, �����к������½�����·19��, 06:30-18:00, 30Ԫ, 10, 0, 1, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==        Row: 2, 1, Great Wall, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.90, Beijing, null, null, 2, 0, 0, 2026-02-16 19:58:08, 2026-02-16 19:58:08, 0
+<==        Row: 47, 5, ����ٸ, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.90, ����ʡ���������������걱·, 08:30-17:30, 120Ԫ, 1, 0, 0, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==        Row: 27, 3, West Lake, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.90, Hangzhou, null, null, 0, 0, 0, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==        Row: 4, 3, West Lake, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.90, Hangzhou, null, null, 0, 0, 0, 2026-02-16 19:58:08, 2026-02-16 19:58:08, 0
+<==        Row: 37, 3, ����, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.90, �㽭ʡ����������������·1��, ȫ�쿪��, ���, 0, 0, 0, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==        Row: 30, 1, ����, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.90, �������������˴�����, 07:00-18:00, 40Ԫ, 0, 0, 0, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==        Row: 25, 1, Great Wall, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.90, Beijing, null, null, 0, 0, 0, 2026-02-18 13:57:50, 2026-02-18 13:57:50, 0
+<==        Row: 1, 1, Forbidden City, <<BLOB>>, <<BLOB>>, <<BLOB>>, 4.80, Beijing, null, null, 8, 0, 0, 2026-02-16 19:58:08, 2026-02-16 19:58:08, 0
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4b05b4d4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2070951] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@422951677 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT id,city_name,province,description,cover_image,hot_score,created_time,updated_time,deleted FROM cities WHERE id IN ( ? , ? , ? ) AND deleted=0
+==> Parameters: 1(Long), 3(Long), 5(Long)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, created_time, updated_time, deleted
+<==        Row: 1, ����, ������, <<BLOB>>, https://picsum.photos/600/400?random=1, 100, 2026-02-15 14:16:18, 2026-02-18 13:57:50, 0
+<==        Row: 3, ����, �㽭ʡ, <<BLOB>>, https://picsum.photos/600/400?random=3, 90, 2026-02-15 14:16:18, 2026-02-18 13:46:46, 0
+<==        Row: 5, ����, ����ʡ, <<BLOB>>, https://picsum.photos/600/400?random=5, 85, 2026-02-15 14:16:18, 2026-02-18 13:46:46, 0
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2070951]
+2026-02-19 22:58:07.946 [http-nio-8080-exec-4] INFO  org.example.service.impl.AttractionServiceImpl - 获取热门景点排行榜成功，返回数量: 10
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44a1f242] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1987493146 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT c.id, c.city_name, c.province, c.description, c.cover_image, c.hot_score, COUNT(a.id) as attraction_count FROM cities c LEFT JOIN attractions a ON c.id = a.city_id AND a.deleted = 0 WHERE c.deleted = 0 GROUP BY c.id ORDER BY c.hot_score DESC LIMIT ?
+==> Parameters: 10(Integer)
+<==    Columns: id, city_name, province, description, cover_image, hot_score, attraction_count
+<==        Row: 1, ����, ������, <<BLOB>>, https://picsum.photos/600/400?random=1, 100, 13
+<==        Row: 2, �Ϻ�, �Ϻ���, <<BLOB>>, https://picsum.photos/600/400?random=2, 95, 10
+<==        Row: 3, ����, �㽭ʡ, <<BLOB>>, https://picsum.photos/600/400?random=3, 90, 10
+<==        Row: 4, �ɶ�, �Ĵ�ʡ, <<BLOB>>, https://picsum.photos/600/400?random=4, 88, 10
+<==        Row: 5, ����, ����ʡ, <<BLOB>>, https://picsum.photos/600/400?random=5, 85, 8
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44a1f242]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2cbbfe69] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@633151250 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-13(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2cbbfe69]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@609f8258] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@329543828 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-13(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@609f8258]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@75f450c4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1172618814 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites WHERE DATE(created_time) = ?
+==> Parameters: 2026-02-13(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@75f450c4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3b87e619] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1822614493 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-14(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3b87e619]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72d4b87d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1986473744 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-14(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72d4b87d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3c6f14fa] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1806652506 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites WHERE DATE(created_time) = ?
+==> Parameters: 2026-02-14(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3c6f14fa]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2de63bc3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1768563265 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-15(String)
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2de63bc3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@239ef345] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1060826326 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-15(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@239ef345]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a74cc31] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@514067169 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites WHERE DATE(created_time) = ?
+==> Parameters: 2026-02-15(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a74cc31]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24f2ce4e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1217104805 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-16(String)
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24f2ce4e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d51d1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@853503788 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-16(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d51d1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@63048f2e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@160282950 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites WHERE DATE(created_time) = ?
+==> Parameters: 2026-02-16(String)
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@63048f2e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@ed2e3ad] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1239969958 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-17(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@ed2e3ad]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d736b08] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1688543360 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-17(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d736b08]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e43ea69] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2022631810 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites WHERE DATE(created_time) = ?
+==> Parameters: 2026-02-17(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e43ea69]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4bd1bdfc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1254098509 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-18(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4bd1bdfc]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@63f01803] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@621311964 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-18(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@63f01803]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43328882] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@551661799 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites WHERE DATE(created_time) = ?
+==> Parameters: 2026-02-18(String)
+<==    Columns: COUNT(*)
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43328882]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2e93c837] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2033329151 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM users WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-19(String)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2e93c837]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1eaf419c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@785248270 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM comments WHERE deleted = 0 AND DATE(created_time) = ?
+==> Parameters: 2026-02-19(String)
+<==    Columns: COUNT(*)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1eaf419c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c7e05f6] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@943266884 wrapping com.mysql.cj.jdbc.ConnectionImpl@21a9fdf1] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM favorites WHERE DATE(created_time) = ?
+==> Parameters: 2026-02-19(String)
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c7e05f6]
+2026-02-19 22:58:07.974 [http-nio-8080-exec-4] INFO  org.example.service.impl.AdminServiceImpl - 后台数据统计完成，用户总数: 8, 景点总数: 51, 评论总数: 4, 收藏总数: 6
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  53:32 min
+[INFO] Finished at: 2026-02-19T23:50:58+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.2.0:run (default-cli) on project travel: Process terminated with exit code: 1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

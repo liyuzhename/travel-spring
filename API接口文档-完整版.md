@@ -1203,9 +1203,632 @@ Authorization: Bearer {刚才获取的token}
 - 全部接口测试通过
 
 ### 待开发功能
-- ⏳ 社交互动模块（评论、点赞、足迹）
+- ✅ 社交互动模块（评论、点赞、足迹、私信）
 - ⏳ 后台管理模块
 - ⏳ JWT 拦截器（接口鉴权，当前通过路径参数传递 userId）
+
+---
+
+## 三、社交互动模块
+
+### 3.1 景点评论
+
+#### 发表评论 / 回复评论
+
+- **URL**：`POST /api/comment/{userId}`
+- **说明**：登录用户发表评论或回复，`parentId` 为 0 或不传表示一级评论，否则为回复
+
+**请求参数（Path）：**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| userId | Long | 是 | 当前登录用户ID |
+
+**请求体（Body）：**
+
+```json
+{
+  "attractionId": 51,
+  "content": "这里真的非常棒，强烈推荐！",
+  "parentId": 0
+}
+```
+
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| attractionId | Long | 是 | 景点ID |
+| content | String | 是 | 评论内容，最长500字 |
+| parentId | Long | 否 | 父评论ID，0或不传=一级评论 |
+
+**响应示例：**
+
+```json
+{
+  "code": 200,
+  "message": "评论发表成功",
+  "data": {
+    "id": 1,
+    "userId": 1,
+    "userNickname": "测试用户",
+    "userAvatar": null,
+    "attractionId": 51,
+    "content": "这里真的非常棒，强烈推荐！",
+    "parentId": 0,
+    "likes": 0,
+    "isLiked": false,
+    "createdTime": "2026-02-19 19:10:15",
+    "replies": null
+  }
+}
+```
+
+---
+
+#### 获取景点评论列表
+
+- **URL**：`GET /api/comment/attraction/{attractionId}`
+- **说明**：分页获取景点一级评论，每条评论自动附带所有子回复
+
+**请求参数（Path）：**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| attractionId | Long | 是 | 景点ID |
+
+**请求参数（Query）：**
+
+| 参数 | 类型 | 必填 | 默认 | 说明 |
+|------|------|------|------|------|
+| page | int | 否 | 1 | 页码 |
+| size | int | 否 | 10 | 每页数量 |
+| sortBy | String | 否 | time | 排序：`time`=按时间，`likes`=按热度 |
+| userId | Long | 否 | - | 当前登录用户ID（用于返回 isLiked 状态） |
+
+**响应示例：**
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "records": [
+      {
+        "id": 2,
+        "userId": 2,
+        "userNickname": "测试用户",
+        "content": "Totally agree, scenery is amazing!",
+        "parentId": 0,
+        "likes": 0,
+        "isLiked": false,
+        "createdTime": "2026-02-19 19:10:15",
+        "replies": [
+          {
+            "id": 3,
+            "userId": 2,
+            "content": "Yes, completely agree with you!",
+            "parentId": 2,
+            "likes": 0,
+            "isLiked": false,
+            "createdTime": "2026-02-19 19:10:16"
+          }
+        ]
+      }
+    ],
+    "total": 2,
+    "size": 10,
+    "current": 1
+  }
+}
+```
+
+---
+
+#### 删除评论
+
+- **URL**：`DELETE /api/comment/{userId}/{commentId}`
+- **说明**：只能删除自己发布的评论，同时更新景点评论计数
+
+| 参数 | 类型 | 说明 |
+|------|------|------|
+| userId | Long | 当前用户ID |
+| commentId | Long | 评论ID |
+
+---
+
+### 3.2 评论点赞
+
+#### 点赞 / 取消点赞（切换）
+
+- **URL**：`POST /api/comment-like/{userId}/{commentId}`
+- **说明**：幂等切换：已点赞则取消，未点赞则点赞；同步更新评论的 `likes` 计数
+
+**响应示例（点赞成功）：**
+
+```json
+{
+  "code": 200,
+  "message": "点赞成功",
+  "data": true
+}
+```
+
+**响应示例（取消点赞）：**
+
+```json
+{
+  "code": 200,
+  "message": "已取消点赞",
+  "data": false
+}
+```
+
+---
+
+#### 查询是否已点赞
+
+- **URL**：`GET /api/comment-like/{userId}/{commentId}/check`
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": true
+}
+```
+
+---
+
+### 3.3 旅游足迹
+
+#### 添加足迹
+
+- **URL**：`POST /api/footprint/{userId}`
+
+**请求体：**
+
+```json
+{
+  "attractionId": 47,
+  "visitDate": "2026-02-01",
+  "notes": "震撼人心！",
+  "isPublic": 1
+}
+```
+
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| attractionId | Long | 是 | 景点ID |
+| visitDate | String | 否 | 访问日期，格式 `yyyy-MM-dd`，默认今天 |
+| notes | String | 否 | 足迹备注 |
+| isPublic | int | 否 | 是否公开：1=公开（默认），0=私密 |
+
+---
+
+#### 查询本人足迹列表（含私密）
+
+- **URL**：`GET /api/footprint/{userId}/my?page=1&size=10`
+- **说明**：查询自己的全部足迹，包含私密记录
+
+---
+
+#### 查询用户公开足迹（他人可见）
+
+- **URL**：`GET /api/footprint/public/{targetUserId}?page=1&size=10`
+- **说明**：只返回 `is_public=1` 的足迹
+
+---
+
+#### 删除足迹
+
+- **URL**：`DELETE /api/footprint/{userId}/{footprintId}`
+- **说明**：只能删除自己的足迹
+
+---
+
+### 3.4 私信功能
+
+#### 发送私信
+
+- **URL**：`POST /api/message/{senderId}`
+
+**请求体：**
+
+```json
+{
+  "receiverId": 2,
+  "content": "你好，一起去杭州西湖吧！"
+}
+```
+
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| receiverId | Long | 是 | 接收者用户ID（不能是自己） |
+| content | String | 是 | 消息内容，最长1000字 |
+
+---
+
+#### 获取会话消息记录
+
+- **URL**：`GET /api/message/{userId}/conversation/{otherId}?page=1&size=20`
+- **说明**：获取两人之间的消息记录（按时间升序），同时将对方发来的未读消息标记为已读
+
+---
+
+#### 获取会话列表
+
+- **URL**：`GET /api/message/{userId}/conversations`
+- **说明**：返回当前用户所有会话的摘要列表，包含最新消息和未读数
+
+**响应示例：**
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": [
+    {
+      "otherUserId": 2,
+      "otherUserNickname": "测试用户",
+      "otherUserAvatar": null,
+      "lastMessage": "Sure! West Lake is amazing!",
+      "lastMessageTime": "2026-02-19 19:10:20",
+      "unreadCount": 1
+    }
+  ]
+}
+```
+
+---
+
+#### 获取未读消息总数
+
+- **URL**：`GET /api/message/{userId}/unread/count`
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": 3
+}
+```
+
+---
+
+## 四、后台管理模块 `/api/admin`
+
+> 所有后台管理接口统一前缀 `/api/admin`，实际部署时可在网关层加鉴权拦截，仅允许管理员角色访问。
+
+---
+
+### 4.1 景点数据管理
+
+#### 新增景点
+
+- **接口**：`POST /api/admin/attraction`
+- **描述**：后台新增一条景点记录
+- **请求体**：
+
+```json
+{
+  "cityId": 1,
+  "name": "示例景点",
+  "description": "景点详细描述",
+  "images": ["https://example.com/img1.jpg", "https://example.com/img2.jpg"],
+  "tags": ["自然风光", "亲子"],
+  "rating": 4.5,
+  "address": "XX省XX市XX路1号",
+  "openingHours": "09:00-18:00",
+  "ticketPrice": "成人80元，儿童免费"
+}
+```
+
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "景点新增成功",
+  "data": {
+    "id": 101,
+    "cityId": 1,
+    "cityName": "北京",
+    "name": "示例景点",
+    "description": "景点详细描述",
+    "images": ["https://example.com/img1.jpg"],
+    "tags": ["自然风光", "亲子"],
+    "rating": 4.5,
+    "address": "XX省XX市XX路1号",
+    "openingHours": "09:00-18:00",
+    "ticketPrice": "成人80元，儿童免费",
+    "viewCount": 0,
+    "collectCount": 0,
+    "commentCount": 0,
+    "isFavorited": false
+  }
+}
+```
+
+---
+
+#### 编辑景点
+
+- **接口**：`PUT /api/admin/attraction/{attractionId}`
+- **描述**：修改景点信息，只更新请求体中非 null 的字段
+- **路径参数**：`attractionId` - 景点ID
+- **请求体**：同新增景点（所有字段均为可选）
+- **响应**：返回更新后的景点完整信息，结构同新增响应
+
+---
+
+#### 删除景点
+
+- **接口**：`DELETE /api/admin/attraction/{attractionId}`
+- **描述**：逻辑删除景点（`deleted=1`，前台不再展示）
+- **路径参数**：`attractionId` - 景点ID
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "景点删除成功",
+  "data": null
+}
+```
+
+---
+
+### 4.2 城市数据管理
+
+#### 新增城市
+
+- **接口**：`POST /api/admin/city`
+- **描述**：后台新增一条城市记录
+- **请求体**：
+
+```json
+{
+  "cityName": "成都",
+  "province": "四川省",
+  "description": "天府之国",
+  "coverImage": "https://example.com/chengdu.jpg",
+  "hotScore": 90
+}
+```
+
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "城市新增成功",
+  "data": {
+    "id": 10,
+    "cityName": "成都",
+    "province": "四川省",
+    "description": "天府之国",
+    "coverImage": "https://example.com/chengdu.jpg",
+    "hotScore": 90,
+    "attractionCount": 0
+  }
+}
+```
+
+---
+
+#### 编辑城市
+
+- **接口**：`PUT /api/admin/city/{cityId}`
+- **描述**：修改城市信息，只更新请求体中非 null 的字段；若修改名称，会校验新名称是否已存在
+- **路径参数**：`cityId` - 城市ID
+- **请求体**：同新增城市（所有字段均为可选）
+
+---
+
+#### 删除城市
+
+- **接口**：`DELETE /api/admin/city/{cityId}`
+- **描述**：逻辑删除城市；若该城市下还有景点，则拒绝删除并返回错误提示
+- **路径参数**：`cityId` - 城市ID
+
+---
+
+### 4.3 用户管理
+
+#### 用户列表
+
+- **接口**：`GET /api/admin/user/list`
+- **描述**：分页查询所有注册用户，支持关键词搜索（用户名/昵称/邮箱/手机号）和状态筛选
+- **请求参数**：
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| keyword | String | 否 | 模糊匹配用户名/昵称/邮箱/手机号 |
+| status | Integer | 否 | 0-禁用，1-正常，不传则查全部 |
+| page | Integer | 否 | 页码，默认1 |
+| size | Integer | 否 | 每页条数，默认10 |
+
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "records": [
+      {
+        "id": 1,
+        "username": "alice",
+        "nickname": "Alice",
+        "avatar": null,
+        "email": "alice@example.com",
+        "phone": "138****8888",
+        "gender": 0,
+        "status": 1,
+        "createdTime": "2026-01-01T10:00:00",
+        "commentCount": 5,
+        "favoriteCount": 12
+      }
+    ],
+    "total": 100,
+    "size": 10,
+    "current": 1,
+    "pages": 10
+  }
+}
+```
+
+---
+
+#### 修改用户状态（启用/禁用）
+
+- **接口**：`PUT /api/admin/user/{userId}/status?status=0|1`
+- **描述**：启用（1）或禁用（0）指定用户；被禁用用户登录时将收到"账号已被禁用"提示
+- **路径参数**：`userId` - 用户ID
+- **查询参数**：`status` - 0 禁用，1 启用
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "用户已禁用",
+  "data": null
+}
+```
+
+---
+
+#### 查询用户行为统计
+
+- **接口**：`GET /api/admin/user/{userId}/stats`
+- **描述**：查询某用户的评论数、收藏数等概要信息
+- **路径参数**：`userId` - 用户ID
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "id": 1,
+    "username": "alice",
+    "nickname": "Alice",
+    "status": 1,
+    "createdTime": "2026-01-01T10:00:00",
+    "commentCount": 5,
+    "favoriteCount": 12
+  }
+}
+```
+
+---
+
+### 4.4 评论审核
+
+#### 评论列表
+
+- **接口**：`GET /api/admin/comment/list`
+- **描述**：分页查询全站评论，含用户昵称、头像和景点名称，支持多维度筛选
+- **请求参数**：
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| attractionId | Long | 否 | 按景点筛选 |
+| userId | Long | 否 | 按用户筛选 |
+| keyword | String | 否 | 评论内容关键词 |
+| page | Integer | 否 | 页码，默认1 |
+| size | Integer | 否 | 每页条数，默认10 |
+
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "records": [
+      {
+        "id": 10,
+        "userId": 1,
+        "userNickname": "Alice",
+        "userAvatar": null,
+        "attractionId": 51,
+        "attractionName": "故宫博物院",
+        "content": "非常壮观！",
+        "parentId": 0,
+        "likes": 3,
+        "createdTime": "2026-02-01T14:30:00"
+      }
+    ],
+    "total": 200,
+    "size": 10,
+    "current": 1,
+    "pages": 20
+  }
+}
+```
+
+---
+
+#### 删除评论（管理员）
+
+- **接口**：`DELETE /api/admin/comment/{commentId}`
+- **描述**：管理员强制删除任意评论（逻辑删除），无需校验评论归属，同步更新景点评论计数
+- **路径参数**：`commentId` - 评论ID
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "评论已删除",
+  "data": null
+}
+```
+
+---
+
+### 4.5 数据统计与分析
+
+#### 综合统计
+
+- **接口**：`GET /api/admin/statistics`
+- **描述**：返回系统核心统计指标、热门排行榜和近7天趋势数据，一次请求获取仪表盘所需全部数据
+- **响应示例**：
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "totalUsers": 1024,
+    "totalAttractions": 320,
+    "totalComments": 4800,
+    "totalFavorites": 9600,
+    "hotAttractions": [
+      {
+        "id": 51,
+        "name": "故宫博物院",
+        "cityName": "北京",
+        "collectCount": 500,
+        "commentCount": 300,
+        "rating": 4.9
+      }
+    ],
+    "hotCities": [
+      {
+        "id": 1,
+        "cityName": "北京",
+        "hotScore": 100,
+        "attractionCount": 45
+      }
+    ],
+    "trend": [
+      { "date": "2026-02-13", "newUsers": 5, "newComments": 20, "newFavorites": 35 },
+      { "date": "2026-02-14", "newUsers": 8, "newComments": 30, "newFavorites": 50 },
+      { "date": "2026-02-19", "newUsers": 12, "newComments": 45, "newFavorites": 70 }
+    ]
+  }
+}
+```
 
 ---
 
