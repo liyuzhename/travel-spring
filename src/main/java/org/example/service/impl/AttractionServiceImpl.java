@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.LinkedHashSet;
 import java.util.stream.Collectors;
 
 /**
@@ -103,15 +104,27 @@ public class AttractionServiceImpl implements AttractionService {
         // 2. 分页查询
         Page<Attraction> page = new Page<>(request.getPage(), request.getSize());
         IPage<Attraction> attractionPage = attractionMapper.selectPage(page, wrapper);
-        
-        // 3. 批量查询城市名称（解决N+1问题）
+
+        // 3. 全词无结果时，尝试智能拆分搜索（城市名 + 景点名组合，如"北京颐和园"）
+        String keyword = request.getKeyword();
+        if (attractionPage.getTotal() == 0
+                && request.getCityId() == null
+                && keyword != null && keyword.trim().length() >= 2) {
+            IPage<Attraction> smartPage = smartSplitSearch(keyword.trim(), request.getPage(), request.getSize());
+            if (smartPage.getTotal() > 0) {
+                attractionPage = smartPage;
+                log.info("智能拆分搜索命中，关键词: {}, 结果数: {}", keyword.trim(), smartPage.getTotal());
+            }
+        }
+
+        // 4. 批量查询城市名称（解决N+1问题）
         List<Attraction> attractions = attractionPage.getRecords();
         Map<Long, String> cityNameMap = buildCityNameMap(attractions);
 
-        // 4. 批量查询收藏状态（解决N+1问题）
+        // 5. 批量查询收藏状态（解决N+1问题）
         Set<Long> favoritedIds = batchQueryFavoritedIds(userId, attractions);
 
-        // 5. 转换为响应DTO
+        // 6. 转换为响应DTO
         Page<AttractionResponse> responsePage = new Page<>(attractionPage.getCurrent(), attractionPage.getSize(), attractionPage.getTotal());
         List<AttractionResponse> responses = attractions.stream()
                 .map(attraction -> convertToResponse(attraction, favoritedIds, cityNameMap))
@@ -437,5 +450,57 @@ public class AttractionServiceImpl implements AttractionService {
         }
         Set<Long> attractionIds = attractions.stream().map(Attraction::getId).collect(Collectors.toSet());
         return favoriteService.batchGetFavoritedIds(userId, attractionIds);
+    }
+
+    /**
+     * 智能拆分搜索：将关键词按每个位置两两拆分，尝试"城市名+景点名"组合匹配。
+     * 例如"北京颐和园"拆分为("北京","颐和园")时，先找城市名含"北京"的城市，
+     * 再在这些城市下找名称含"颐和园"的景点。
+     */
+    private IPage<Attraction> smartSplitSearch(String keyword, int pageNum, int pageSize) {
+        // 收集所有候选景点（去重）
+        Set<Long> seenIds = new LinkedHashSet<>();
+        List<Attraction> candidates = new ArrayList<>();
+
+        for (int i = 1; i < keyword.length(); i++) {
+            String cityPart = keyword.substring(0, i);
+            String attractionPart = keyword.substring(i);
+
+            // 查找城市名匹配的城市
+            List<org.example.entity.City> cities = cityMapper.selectList(
+                    new LambdaQueryWrapper<org.example.entity.City>()
+                            .like(org.example.entity.City::getCityName, cityPart));
+
+            if (cities.isEmpty()) continue;
+
+            List<Long> cityIds = cities.stream()
+                    .map(org.example.entity.City::getId)
+                    .collect(Collectors.toList());
+
+            LambdaQueryWrapper<Attraction> w = new LambdaQueryWrapper<>();
+            w.in(Attraction::getCityId, cityIds);
+            if (!attractionPart.isEmpty()) {
+                w.and(q -> q.like(Attraction::getName, attractionPart)
+                        .or().like(Attraction::getDescription, attractionPart));
+            }
+            w.orderByDesc(Attraction::getCollectCount);
+
+            List<Attraction> found = attractionMapper.selectList(w);
+            for (Attraction a : found) {
+                if (seenIds.add(a.getId())) {
+                    candidates.add(a);
+                }
+            }
+        }
+
+        // 手动分页
+        long total = candidates.size();
+        int fromIndex = Math.min((pageNum - 1) * pageSize, candidates.size());
+        int toIndex   = Math.min(fromIndex + pageSize, candidates.size());
+        List<Attraction> pageRecords = candidates.subList(fromIndex, toIndex);
+
+        Page<Attraction> result = new Page<>(pageNum, pageSize, total);
+        result.setRecords(pageRecords);
+        return result;
     }
 }

@@ -59,6 +59,11 @@ public class User {
     private String signature;
     
     /**
+     * 角色：0-普通用户，1-管理员
+     */
+    private Integer role;
+
+    /**
      * 状态：0-禁用，1-正常
      */
     private Integer status;

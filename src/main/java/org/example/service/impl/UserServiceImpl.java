@@ -1,6 +1,8 @@
 package org.example.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.*;
@@ -66,6 +68,7 @@ public class UserServiceImpl implements UserService {
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone());
         user.setNickname(StringUtils.hasText(request.getNickname()) ? request.getNickname() : request.getUsername());
+        user.setRole(0);   // 默认角色：普通用户
         user.setStatus(1); // 默认状态：正常
         user.setGender(0); // 默认性别：未知
         
@@ -113,10 +116,11 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException("账号或密码错误");
         }
         
-        // 5. 生成Token
-        String token = jwtUtil.generateToken(user.getId(), user.getUsername());
+        // 5. 生成Token（含角色信息）
+        Integer role = user.getRole() != null ? user.getRole() : 0;
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername(), role);
         
-        log.info("用户登录成功，用户ID: {}, 用户名: {}", user.getId(), user.getUsername());
+        log.info("用户登录成功，用户ID: {}, 用户名: {}, 角色: {}", user.getId(), user.getUsername(), role);
         
         // 6. 返回登录响应
         return new UserLoginResponse(
@@ -124,7 +128,8 @@ public class UserServiceImpl implements UserService {
                 user.getId(),
                 user.getUsername(),
                 user.getNickname(),
-                user.getAvatar()
+                user.getAvatar(),
+                role
         );
     }
     
@@ -228,5 +233,46 @@ public class UserServiceImpl implements UserService {
         response.maskPhone();
         
         return response;
+    }
+
+    @Override
+    public IPage<UserInfoResponse> searchUsers(String keyword, Long currentUserId, int page, int size) {
+        log.info("搜索用户，关键词: {}, 当前用户ID: {}", keyword, currentUserId);
+
+        if (page < 1) page = 1;
+        if (size < 1 || size > 50) size = 10;
+
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+
+        if (StringUtils.hasText(keyword)) {
+            String kw = keyword.trim();
+            wrapper.and(w -> w.like(User::getUsername, kw).or().like(User::getNickname, kw));
+        }
+
+        // 排除当前用户自身
+        if (currentUserId != null) {
+            wrapper.ne(User::getId, currentUserId);
+        }
+
+        // 只返回正常状态的用户
+        wrapper.eq(User::getStatus, 1);
+        wrapper.orderByAsc(User::getId);
+
+        Page<User> pageParam = new Page<>(page, size);
+        IPage<User> userPage = userMapper.selectPage(pageParam, wrapper);
+
+        // 转换为响应 DTO（脱敏手机号，不暴露密码）
+        Page<UserInfoResponse> responsePage = new Page<>(userPage.getCurrent(), userPage.getSize(), userPage.getTotal());
+        responsePage.setRecords(
+                userPage.getRecords().stream().map(u -> {
+                    UserInfoResponse r = new UserInfoResponse();
+                    BeanUtils.copyProperties(u, r);
+                    r.maskPhone();
+                    return r;
+                }).collect(java.util.stream.Collectors.toList())
+        );
+
+        log.info("搜索用户完成，关键词: {}, 共{}条", keyword, userPage.getTotal());
+        return responsePage;
     }
 }

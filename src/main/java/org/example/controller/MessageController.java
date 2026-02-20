@@ -25,7 +25,7 @@ public class MessageController {
      */
     @PostMapping("/{senderId}")
     public Result<MessageResponse> sendMessage(
-            @PathVariable Long senderId,
+            @PathVariable("senderId") Long senderId,
             @Valid @RequestBody MessageRequest request) {
         MessageResponse response = messageService.sendMessage(senderId, request);
         return Result.success(response, "发送成功");
@@ -37,10 +37,10 @@ public class MessageController {
      */
     @GetMapping("/{userId}/conversation/{otherId}")
     public Result<IPage<MessageResponse>> getConversationMessages(
-            @PathVariable Long userId,
-            @PathVariable Long otherId,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("otherId") Long otherId,
+            @RequestParam(name = "page", defaultValue = "1") int page,
+            @RequestParam(name = "size", defaultValue = "20") int size) {
         IPage<MessageResponse> result = messageService.getConversationMessages(userId, otherId, page, size);
         return Result.success(result);
     }
@@ -50,7 +50,7 @@ public class MessageController {
      * GET /api/message/{userId}/conversations
      */
     @GetMapping("/{userId}/conversations")
-    public Result<List<ConversationResponse>> getConversationList(@PathVariable Long userId) {
+    public Result<List<ConversationResponse>> getConversationList(@PathVariable("userId") Long userId) {
         List<ConversationResponse> result = messageService.getConversationList(userId);
         return Result.success(result);
     }
@@ -60,7 +60,7 @@ public class MessageController {
      * GET /api/message/{userId}/unread/count
      */
     @GetMapping("/{userId}/unread/count")
-    public Result<Integer> getUnreadCount(@PathVariable Long userId) {
+    public Result<Integer> getUnreadCount(@PathVariable("userId") Long userId) {
         int count = messageService.getUnreadCount(userId);
         return Result.success(count);
     }

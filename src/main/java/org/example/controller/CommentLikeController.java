@@ -19,8 +19,8 @@ public class CommentLikeController {
      */
     @PostMapping("/{userId}/{commentId}")
     public Result<Boolean> toggleLike(
-            @PathVariable Long userId,
-            @PathVariable Long commentId) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("commentId") Long commentId) {
         boolean liked = commentLikeService.toggleLike(userId, commentId);
         String message = liked ? "点赞成功" : "已取消点赞";
         return Result.success(liked, message);
@@ -32,8 +32,8 @@ public class CommentLikeController {
      */
     @GetMapping("/{userId}/{commentId}/check")
     public Result<Boolean> isLiked(
-            @PathVariable Long userId,
-            @PathVariable Long commentId) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("commentId") Long commentId) {
         return Result.success(commentLikeService.isLiked(userId, commentId));
     }
 }

@@ -1,5 +1,6 @@
 package org.example.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.example.dto.*;
 import org.example.entity.User;
 
@@ -50,4 +51,14 @@ public interface UserService {
      * @return 更新后的用户信息
      */
     UserInfoResponse updateUserInfo(Long userId, UserUpdateRequest request);
+
+    /**
+     * 搜索用户（按用户名或昵称模糊匹配，用于私信时选择联系人）
+     * @param keyword 搜索关键词
+     * @param currentUserId 当前用户ID（排除自身）
+     * @param page 页码
+     * @param size 每页数量
+     * @return 用户信息分页结果
+     */
+    IPage<UserInfoResponse> searchUsers(String keyword, Long currentUserId, int page, int size);
 }

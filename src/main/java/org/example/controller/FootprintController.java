@@ -22,7 +22,7 @@ public class FootprintController {
      */
     @PostMapping("/{userId}")
     public Result<FootprintResponse> addFootprint(
-            @PathVariable Long userId,
+            @PathVariable("userId") Long userId,
             @Valid @RequestBody FootprintRequest request) {
         FootprintResponse response = footprintService.addFootprint(userId, request);
         return Result.success(response, "足迹添加成功");
@@ -34,8 +34,8 @@ public class FootprintController {
      */
     @DeleteMapping("/{userId}/{footprintId}")
     public Result<Void> deleteFootprint(
-            @PathVariable Long userId,
-            @PathVariable Long footprintId) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("footprintId") Long footprintId) {
         footprintService.deleteFootprint(userId, footprintId);
         return Result.success("足迹删除成功");
     }
@@ -46,9 +46,9 @@ public class FootprintController {
      */
     @GetMapping("/{userId}/my")
     public Result<IPage<FootprintResponse>> getMyFootprints(
-            @PathVariable Long userId,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @PathVariable("userId") Long userId,
+            @RequestParam(name = "page", defaultValue = "1") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size) {
         IPage<FootprintResponse> result = footprintService.getMyFootprints(userId, page, size);
         return Result.success(result);
     }
@@ -59,9 +59,9 @@ public class FootprintController {
      */
     @GetMapping("/public/{targetUserId}")
     public Result<IPage<FootprintResponse>> getPublicFootprints(
-            @PathVariable Long targetUserId,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size) {
+            @PathVariable("targetUserId") Long targetUserId,
+            @RequestParam(name = "page", defaultValue = "1") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size) {
         IPage<FootprintResponse> result = footprintService.getPublicFootprints(targetUserId, page, size);
         return Result.success(result);
     }

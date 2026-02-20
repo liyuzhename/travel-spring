@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.common.Result;
@@ -58,6 +59,20 @@ public class UserController {
         return Result.success(response, "更新个人信息成功");
     }
     
+    /**
+     * 搜索用户（按用户名或昵称模糊匹配，用于私信时选择联系人）
+     * GET /api/user/search?keyword=xxx&currentUserId=1&page=1&size=10
+     */
+    @GetMapping("/search")
+    public Result<IPage<UserInfoResponse>> searchUsers(
+            @RequestParam(value = "keyword", required = false) String keyword,
+            @RequestParam(value = "currentUserId", required = false) Long currentUserId,
+            @RequestParam(value = "page", defaultValue = "1") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size) {
+        IPage<UserInfoResponse> result = userService.searchUsers(keyword, currentUserId, page, size);
+        return Result.success(result);
+    }
+
     /**
      * 退出登录（前端清除Token即可，后端无需处理）
      */

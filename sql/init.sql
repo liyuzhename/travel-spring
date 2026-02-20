@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS users (
     avatar VARCHAR(255) COMMENT '头像URL',
     gender TINYINT DEFAULT 0 COMMENT '性别：0-未知，1-男，2-女',
     signature VARCHAR(200) COMMENT '个性签名',
+    role TINYINT DEFAULT 0 COMMENT '角色：0-普通用户，1-管理员',
     status TINYINT DEFAULT 1 COMMENT '状态：0-禁用，1-正常',
     created_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
     updated_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -177,9 +178,10 @@ CREATE TABLE IF NOT EXISTS messages (
 -- ====================================================
 
 -- 插入测试用户（密码为 123456 的 BCrypt 加密）
-INSERT INTO users (username, password, email, phone, nickname, gender) VALUES
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'admin@travel.com', '13800138000', '管理员', 1),
-('test_user', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'test@travel.com', '13900139000', '测试用户', 2);
+-- admin 用户 role=1（管理员），test_user role=0（普通用户）
+INSERT INTO users (username, password, email, phone, nickname, gender, role) VALUES
+('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'admin@travel.com', '13800138000', '管理员', 1, 1),
+('test_user', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH', 'test@travel.com', '13900139000', '测试用户', 2, 0);
 
 -- 插入热门城市
 INSERT INTO cities (city_name, province, description, hot_score) VALUES
@@ -190,3 +192,10 @@ INSERT INTO cities (city_name, province, description, hot_score) VALUES
 ('西安', '陕西省', '千年古都，丝绸之路起点', 85);
 
 COMMIT;
+
+-- ====================================================
+-- 数据库升级脚本（已建库时手动执行）
+-- ====================================================
+-- 如果 users 表已存在但缺少 role 字段，执行以下语句：
+-- ALTER TABLE users ADD COLUMN role TINYINT DEFAULT 0 COMMENT '角色：0-普通用户，1-管理员' AFTER signature;
+-- UPDATE users SET role = 1 WHERE username = 'admin';

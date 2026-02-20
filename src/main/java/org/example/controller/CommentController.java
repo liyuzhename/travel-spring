@@ -22,7 +22,7 @@ public class CommentController {
      */
     @PostMapping("/{userId}")
     public Result<CommentResponse> addComment(
-            @PathVariable Long userId,
+            @PathVariable("userId") Long userId,
             @Valid @RequestBody CommentRequest request) {
         CommentResponse response = commentService.addComment(userId, request);
         return Result.success(response, "评论发表成功");
@@ -34,8 +34,8 @@ public class CommentController {
      */
     @DeleteMapping("/{userId}/{commentId}")
     public Result<Void> deleteComment(
-            @PathVariable Long userId,
-            @PathVariable Long commentId) {
+            @PathVariable("userId") Long userId,
+            @PathVariable("commentId") Long commentId) {
         commentService.deleteComment(userId, commentId);
         return Result.success("评论删除成功");
     }
@@ -46,11 +46,11 @@ public class CommentController {
      */
     @GetMapping("/attraction/{attractionId}")
     public Result<IPage<CommentResponse>> getAttractionComments(
-            @PathVariable Long attractionId,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "time") String sortBy,
-            @RequestParam(required = false) Long userId) {
+            @PathVariable("attractionId") Long attractionId,
+            @RequestParam(name = "page", defaultValue = "1") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size,
+            @RequestParam(name = "sortBy", defaultValue = "time") String sortBy,
+            @RequestParam(name = "userId", required = false) Long userId) {
         IPage<CommentResponse> result = commentService.getAttractionComments(
                 attractionId, page, size, sortBy, userId);
         return Result.success(result);
