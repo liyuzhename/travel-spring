@@ -1,14 +1,17 @@
 package org.example.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.FavoriteRequest;
 import org.example.dto.FavoriteResponse;
+import org.example.entity.Attraction;
 import org.example.entity.Favorite;
 import org.example.exception.BusinessException;
+import org.example.mapper.AttractionMapper;
 import org.example.mapper.FavoriteMapper;
 import org.example.mapper.UserMapper;
 import org.example.service.FavoriteService;
@@ -29,6 +32,7 @@ public class FavoriteServiceImpl implements FavoriteService {
     
     private final FavoriteMapper favoriteMapper;
     private final UserMapper userMapper;
+    private final AttractionMapper attractionMapper;
     
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -62,6 +66,11 @@ public class FavoriteServiceImpl implements FavoriteService {
             log.error("添加收藏失败，用户ID: {}, 景点ID: {}", userId, request.getAttractionId());
             throw new BusinessException("添加收藏失败");
         }
+        
+        // 4. 同步更新景点收藏计数
+        attractionMapper.update(null, new LambdaUpdateWrapper<Attraction>()
+                .eq(Attraction::getId, request.getAttractionId())
+                .setSql("collect_count = collect_count + 1"));
         
         log.info("添加收藏成功，收藏ID: {}", favorite.getId());
         
@@ -100,6 +109,12 @@ public class FavoriteServiceImpl implements FavoriteService {
             throw new BusinessException("取消收藏失败");
         }
         
+        // 4. 同步更新景点收藏计数
+        attractionMapper.update(null, new LambdaUpdateWrapper<Attraction>()
+                .eq(Attraction::getId, favorite.getAttractionId())
+                .gt(Attraction::getCollectCount, 0)
+                .setSql("collect_count = collect_count - 1"));
+        
         log.info("取消收藏成功，收藏ID: {}", favoriteId);
     }
     
@@ -125,6 +140,12 @@ public class FavoriteServiceImpl implements FavoriteService {
             log.error("取消收藏失败，用户ID: {}, 景点ID: {}", userId, attractionId);
             throw new BusinessException("取消收藏失败");
         }
+        
+        // 3. 同步更新景点收藏计数
+        attractionMapper.update(null, new LambdaUpdateWrapper<Attraction>()
+                .eq(Attraction::getId, attractionId)
+                .gt(Attraction::getCollectCount, 0)
+                .setSql("collect_count = collect_count - 1"));
         
         log.info("取消收藏成功，用户ID: {}, 景点ID: {}", userId, attractionId);
     }

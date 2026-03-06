@@ -194,8 +194,29 @@ INSERT INTO cities (city_name, province, description, hot_score) VALUES
 COMMIT;
 
 -- ====================================================
+-- 轮播图表 (banners)
+-- ====================================================
+CREATE TABLE IF NOT EXISTS banners (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '轮播图ID',
+    title VARCHAR(100) NOT NULL COMMENT '标题',
+    image_url VARCHAR(500) NOT NULL COMMENT '图片URL',
+    link_url VARCHAR(500) COMMENT '点击跳转链接',
+    attraction_id BIGINT COMMENT '关联景点ID（可为空）',
+    sort_order INT DEFAULT 0 COMMENT '排序权重（值越大越靠前）',
+    status TINYINT DEFAULT 1 COMMENT '状态：0-禁用，1-启用',
+    created_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT DEFAULT 0 COMMENT '逻辑删除：0-未删除，1-已删除',
+    INDEX idx_status (status),
+    INDEX idx_sort_order (sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='首页轮播图表';
+
+-- ====================================================
 -- 数据库升级脚本（已建库时手动执行）
 -- ====================================================
 -- 如果 users 表已存在但缺少 role 字段，执行以下语句：
 -- ALTER TABLE users ADD COLUMN role TINYINT DEFAULT 0 COMMENT '角色：0-普通用户，1-管理员' AFTER signature;
 -- UPDATE users SET role = 1 WHERE username = 'admin';
+
+-- 如果数据库已存在，单独执行轮播图建表语句：
+-- CREATE TABLE IF NOT EXISTS banners ( ... )  见上方建表语句

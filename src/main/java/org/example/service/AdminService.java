@@ -28,6 +28,11 @@ public interface AdminService {
     // ==================== 4.2 城市数据管理 ====================
 
     /**
+     * 分页查询城市列表（支持关键词搜索）
+     */
+    IPage<CityResponse> listCities(AdminCityQueryRequest request);
+
+    /**
      * 新增城市
      */
     CityResponse createCity(CitySaveRequest request);

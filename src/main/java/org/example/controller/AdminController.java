@@ -55,6 +55,16 @@ public class AdminController {
     // ==================== 4.2 城市数据管理 ====================
 
     /**
+     * 分页查询城市列表（支持关键词搜索）
+     * GET /api/admin/city/list
+     */
+    @GetMapping("/city/list")
+    public Result<IPage<CityResponse>> listCities(AdminCityQueryRequest request) {
+        IPage<CityResponse> page = adminService.listCities(request);
+        return Result.success(page);
+    }
+
+    /**
      * 新增城市
      * POST /api/admin/city
      */

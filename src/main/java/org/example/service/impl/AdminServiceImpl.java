@@ -130,6 +130,26 @@ public class AdminServiceImpl implements AdminService {
     // ==================== 4.2 城市数据管理 ====================
 
     @Override
+    public IPage<CityResponse> listCities(AdminCityQueryRequest request) {
+        log.info("后台查询城市列表，关键词: {}", request.getKeyword());
+
+        if (request.getPage() == null || request.getPage() < 1) request.setPage(1);
+        if (request.getSize() == null || request.getSize() < 1 || request.getSize() > 100) request.setSize(10);
+
+        Page<City> page = new Page<>(request.getPage(), request.getSize());
+        LambdaQueryWrapper<City> wrapper = new LambdaQueryWrapper<>();
+        if (StringUtils.hasText(request.getKeyword())) {
+            String kw = request.getKeyword().trim();
+            wrapper.like(City::getCityName, kw).or().like(City::getProvince, kw);
+        }
+        wrapper.orderByDesc(City::getHotScore).orderByAsc(City::getId);
+
+        IPage<City> cityPage = cityMapper.selectPage(page, wrapper);
+
+        return cityPage.convert(this::convertCityToResponse);
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public CityResponse createCity(CitySaveRequest request) {
         log.info("后台新增城市，名称: {}", request.getCityName());
