@@ -34,21 +34,26 @@ public interface MessageMapper extends BaseMapper<Message> {
             @Param("otherId") Long otherId);
 
     /**
-     * 查询当前用户的会话列表（每个对方只取最新一条）
+     * 查询当前用户的会话列表（每个对方只取最新一条消息）
+     * 通过子查询先取每个会话最大消息ID，再JOIN用户表获取昵称和头像
      */
     @Select("SELECT " +
             "  CASE WHEN m.sender_id = #{userId} THEN m.receiver_id ELSE m.sender_id END AS other_user_id, " +
             "  u.nickname AS other_user_nickname, " +
-            "  u.avatar AS other_user_avatar, " +
-            "  m.content AS last_message, " +
+            "  u.avatar   AS other_user_avatar, " +
+            "  m.content  AS last_message, " +
             "  m.created_time AS last_message_time, " +
-            "  SUM(CASE WHEN m.receiver_id = #{userId} AND m.is_read = 0 THEN 1 ELSE 0 END) AS unread_count " +
+            "  (SELECT COUNT(*) FROM messages m2 " +
+            "   WHERE m2.sender_id = (CASE WHEN m.sender_id = #{userId} THEN m.receiver_id ELSE m.sender_id END) " +
+            "     AND m2.receiver_id = #{userId} AND m2.is_read = 0) AS unread_count " +
             "FROM messages m " +
-            "JOIN users u ON u.id = CASE WHEN m.sender_id = #{userId} THEN m.receiver_id ELSE m.sender_id END " +
-            "WHERE m.sender_id = #{userId} OR m.receiver_id = #{userId} " +
-            "GROUP BY other_user_id, other_user_nickname, other_user_avatar, last_message, last_message_time " +
-            "HAVING m.created_time = MAX(m.created_time) " +
-            "ORDER BY last_message_time DESC")
+            "JOIN users u ON u.id = (CASE WHEN m.sender_id = #{userId} THEN m.receiver_id ELSE m.sender_id END) " +
+            "WHERE m.id IN ( " +
+            "  SELECT MAX(sub.id) FROM messages sub " +
+            "  WHERE sub.sender_id = #{userId} OR sub.receiver_id = #{userId} " +
+            "  GROUP BY CASE WHEN sub.sender_id = #{userId} THEN sub.receiver_id ELSE sub.sender_id END " +
+            ") " +
+            "ORDER BY m.created_time DESC")
     List<ConversationResponse> selectConversationList(@Param("userId") Long userId);
 
     /**

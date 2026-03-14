@@ -3,12 +3,19 @@ package org.example.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.example.dto.*;
 
+import java.util.List;
+
 /**
  * 后台管理服务接口
  */
 public interface AdminService {
 
     // ==================== 4.1 景点数据管理 ====================
+
+    /**
+     * 分页查询景点列表（支持关键词和城市筛选）
+     */
+    IPage<AttractionResponse> listAttractions(AdminAttractionQueryRequest request);
 
     /**
      * 新增景点
@@ -85,4 +92,31 @@ public interface AdminService {
      * 获取基础统计指标 + 热门排行 + 近7天趋势
      */
     AdminStatisticsResponse getStatistics();
+
+    // ==================== 4.6 轮播图管理 ====================
+
+    /**
+     * 获取全部轮播图列表（含禁用状态）
+     */
+    List<BannerResponse> getAllBanners();
+
+    /**
+     * 新增轮播图
+     */
+    BannerResponse createBanner(BannerSaveRequest request);
+
+    /**
+     * 编辑轮播图
+     */
+    BannerResponse updateBanner(Long bannerId, BannerSaveRequest request);
+
+    /**
+     * 删除轮播图
+     */
+    void deleteBanner(Long bannerId);
+
+    /**
+     * 修改轮播图状态（0-禁用 1-启用）
+     */
+    void updateBannerStatus(Long bannerId, Integer status);
 }

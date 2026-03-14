@@ -21,6 +21,16 @@ public class AdminController {
     // ==================== 4.1 景点数据管理 ====================
 
     /**
+     * 分页查询景点列表（支持关键词和城市筛选）
+     * GET /api/admin/attraction/list
+     */
+    @GetMapping("/attraction/list")
+    public Result<IPage<AttractionResponse>> listAttractions(AdminAttractionQueryRequest request) {
+        IPage<AttractionResponse> page = adminService.listAttractions(request);
+        return Result.success(page);
+    }
+
+    /**
      * 新增景点
      * POST /api/admin/attraction
      */
@@ -162,5 +172,60 @@ public class AdminController {
     public Result<AdminStatisticsResponse> getStatistics() {
         AdminStatisticsResponse response = adminService.getStatistics();
         return Result.success(response);
+    }
+
+    // ==================== 4.6 轮播图管理 ====================
+
+    /**
+     * 获取全部轮播图列表（含禁用）
+     * GET /api/admin/banner/list
+     */
+    @GetMapping("/banner/list")
+    public Result<java.util.List<BannerResponse>> getAllBanners() {
+        return Result.success(adminService.getAllBanners());
+    }
+
+    /**
+     * 新增轮播图
+     * POST /api/admin/banner
+     */
+    @PostMapping("/banner")
+    public Result<BannerResponse> createBanner(@RequestBody BannerSaveRequest request) {
+        BannerResponse response = adminService.createBanner(request);
+        return Result.success(response, "轮播图新增成功");
+    }
+
+    /**
+     * 编辑轮播图
+     * PUT /api/admin/banner/{bannerId}
+     */
+    @PutMapping("/banner/{bannerId}")
+    public Result<BannerResponse> updateBanner(
+            @PathVariable("bannerId") Long bannerId,
+            @RequestBody BannerSaveRequest request) {
+        BannerResponse response = adminService.updateBanner(bannerId, request);
+        return Result.success(response, "轮播图更新成功");
+    }
+
+    /**
+     * 删除轮播图
+     * DELETE /api/admin/banner/{bannerId}
+     */
+    @DeleteMapping("/banner/{bannerId}")
+    public Result<Void> deleteBanner(@PathVariable("bannerId") Long bannerId) {
+        adminService.deleteBanner(bannerId);
+        return Result.success("轮播图删除成功");
+    }
+
+    /**
+     * 修改轮播图状态（启用/禁用）
+     * PUT /api/admin/banner/{bannerId}/status?status=0|1
+     */
+    @PutMapping("/banner/{bannerId}/status")
+    public Result<Void> updateBannerStatus(
+            @PathVariable("bannerId") Long bannerId,
+            @RequestParam("status") Integer status) {
+        adminService.updateBannerStatus(bannerId, status);
+        return Result.success(status == 1 ? "轮播图已启用" : "轮播图已禁用");
     }
 }

@@ -14,6 +14,8 @@ import org.example.entity.UserPreference;
 import org.example.exception.BusinessException;
 import org.example.mapper.AttractionMapper;
 import org.example.mapper.CityMapper;
+import org.example.mapper.FavoriteMapper;
+import org.example.mapper.FootprintMapper;
 import org.example.mapper.UserPreferenceMapper;
 import org.example.service.AttractionService;
 import org.example.service.FavoriteService;
@@ -36,8 +38,20 @@ public class AttractionServiceImpl implements AttractionService {
     private final AttractionMapper attractionMapper;
     private final CityMapper cityMapper;
     private final FavoriteService favoriteService;
+    private final FavoriteMapper favoriteMapper;
+    private final FootprintMapper footprintMapper;
     private final UserPreferenceMapper userPreferenceMapper;
     private final ObjectMapper objectMapper;
+
+    // 热度评分权重
+    private static final double HOT_W_COLLECT = 0.4;
+    private static final double HOT_W_COMMENT = 0.3;
+    private static final double HOT_W_RATING  = 0.2;
+    private static final double HOT_W_VIEW    = 0.1;
+    // 收藏行为权重（显式偏好）
+    private static final double BEHAVIOR_FAVORITE_WEIGHT  = 1.0;
+    // 足迹行为权重（隐式偏好）
+    private static final double BEHAVIOR_FOOTPRINT_WEIGHT = 0.6;
     
     @Override
     public IPage<AttractionResponse> queryAttractions(AttractionQueryRequest request, Long userId) {
@@ -218,76 +232,240 @@ public class AttractionServiceImpl implements AttractionService {
     
     @Override
     public List<AttractionResponse> recommendAttractions(Long userId, Long cityId, int limit) {
-        log.info("智能推荐景点，用户ID: {}, 城市ID: {}, 数量: {}", userId, cityId, limit);
-        
+        log.info("混合推荐景点，用户ID: {}, 城市ID: {}, 数量: {}", userId, cityId, limit);
+
         if (limit <= 0 || limit > 100) {
             limit = 10;
         }
-        
-        // 1. 获取用户偏好标签
-        final List<String> userPreferenceTags;
+
+        // ── 阶段一：拉取用户多维度行为数据 ────────────────────────────────────
+        List<String> userTags = new ArrayList<>();
+        Set<Long> favoritedIds = new HashSet<>();
+        Set<Long> footprintIds = new HashSet<>();
+
         if (userId != null) {
-            List<UserPreference> preferences = userPreferenceMapper.selectList(
+            // 偏好标签（修正：preference_type = "attraction_tag"）
+            List<UserPreference> prefs = userPreferenceMapper.selectList(
                     new LambdaQueryWrapper<UserPreference>()
                             .eq(UserPreference::getUserId, userId)
-                            .eq(UserPreference::getPreferenceType, "tag")
-            );
-            userPreferenceTags = preferences.stream()
-                    .map(UserPreference::getPreferenceValue)
-                    .collect(Collectors.toList());
-            log.info("用户偏好标签: {}", userPreferenceTags);
+                            .eq(UserPreference::getPreferenceType, "attraction_tag"));
+            userTags = prefs.stream().map(UserPreference::getPreferenceValue).collect(Collectors.toList());
+
+            // 收藏历史（显式偏好）
+            List<Long> favList = favoriteMapper.selectAllAttractionIdsByUserId(userId);
+            favoritedIds.addAll(favList);
+
+            // 足迹历史（隐式偏好）
+            List<Long> fpList = footprintMapper.selectAllAttractionIdsByUserId(userId);
+            footprintIds.addAll(fpList);
+
+            log.info("用户偏好标签: {}, 收藏景点数: {}, 足迹景点数: {}",
+                    userTags, favoritedIds.size(), footprintIds.size());
+        }
+
+        // 合并行为历史（收藏 ∪ 足迹）
+        Set<Long> historyIds = new HashSet<>();
+        historyIds.addAll(favoritedIds);
+        historyIds.addAll(footprintIds);
+
+        // ── 阶段二：冷启动策略——动态确定三路权重 ──────────────────────────────
+        boolean hasPrefs    = !userTags.isEmpty();
+        boolean hasBehavior = !historyIds.isEmpty();
+
+        double alpha, beta, gamma;
+        if (userId == null || (!hasPrefs && !hasBehavior)) {
+            // 未登录 / 无任何数据 → 纯热度推荐
+            alpha = 0.0; beta = 0.0; gamma = 1.0;
+        } else if (hasPrefs && hasBehavior) {
+            // 有偏好且有行为 → 三路混合
+            alpha = 0.4; beta = 0.4; gamma = 0.2;
+        } else if (hasPrefs) {
+            // 仅有偏好，无行为 → 内容过滤 + 热度
+            alpha = 0.7; beta = 0.0; gamma = 0.3;
         } else {
-            userPreferenceTags = new ArrayList<>();
+            // 仅有行为，无偏好设置 → 协同过滤 + 热度
+            alpha = 0.0; beta = 0.6; gamma = 0.4;
         }
-        
-        // 2. 构建查询条件
-        LambdaQueryWrapper<Attraction> wrapper = new LambdaQueryWrapper<>();
-        
+        log.info("推荐权重 α(CBF)={}, β(IBCF)={}, γ(Hot)={}", alpha, beta, gamma);
+
+        // ── 阶段三：获取候选景点（过滤掉已访问过的景点）──────────────────────
+        LambdaQueryWrapper<Attraction> candidateWrapper = new LambdaQueryWrapper<>();
         if (cityId != null) {
-            wrapper.eq(Attraction::getCityId, cityId);
+            candidateWrapper.eq(Attraction::getCityId, cityId);
         }
-        
-        if (!userPreferenceTags.isEmpty()) {
-            wrapper.and(w -> {
-                for (int i = 0; i < userPreferenceTags.size(); i++) {
-                    if (i == 0) {
-                        w.like(Attraction::getTags, userPreferenceTags.get(i));
-                    } else {
-                        w.or().like(Attraction::getTags, userPreferenceTags.get(i));
-                    }
-                }
-            });
+        if (!historyIds.isEmpty()) {
+            candidateWrapper.notIn(Attraction::getId, historyIds);
         }
-        
-        wrapper.orderByDesc(Attraction::getCollectCount)
-                .orderByDesc(Attraction::getRating)
-                .orderByDesc(Attraction::getViewCount)
-                .last("LIMIT " + limit);
-        
-        List<Attraction> attractions = attractionMapper.selectList(wrapper);
-        
-        // 如果基于偏好的结果不足，补充热门景点
-        if (attractions.size() < limit) {
-            int remainingCount = limit - attractions.size();
-            Set<Long> existingIds = attractions.stream().map(Attraction::getId).collect(Collectors.toSet());
-            
-            LambdaQueryWrapper<Attraction> hotWrapper = new LambdaQueryWrapper<>();
-            if (cityId != null) {
-                hotWrapper.eq(Attraction::getCityId, cityId);
-            }
-            if (!existingIds.isEmpty()) {
-                hotWrapper.notIn(Attraction::getId, existingIds);
-            }
-            hotWrapper.orderByDesc(Attraction::getCollectCount)
-                    .orderByDesc(Attraction::getRating)
-                    .last("LIMIT " + remainingCount);
-            
-            attractions.addAll(attractionMapper.selectList(hotWrapper));
+        // 预取足够多的候选，用于后续内存打分排序（最多取 limit*10 条）
+        candidateWrapper.last("LIMIT " + Math.min(limit * 10, 500));
+        List<Attraction> candidates = attractionMapper.selectList(candidateWrapper);
+
+        if (candidates.isEmpty()) {
+            log.info("候选景点为空，回退至全量热门推荐");
+            return getHotAttractions(cityId, limit);
         }
-        
-        List<AttractionResponse> responses = convertToResponseList(attractions, userId);
-        log.info("智能推荐景点成功，返回数量: {}", responses.size());
+
+        // ── 阶段四：计算 IBCF 协同过滤得分 ──────────────────────────────────
+        Map<Long, Double> ibcfScoreMap = new HashMap<>();
+        if (beta > 0 && !historyIds.isEmpty()) {
+            ibcfScoreMap = computeIBCFScores(userId, historyIds,
+                    candidates.stream().map(Attraction::getId).collect(Collectors.toList()),
+                    favoritedIds, footprintIds);
+        }
+
+        // ── 阶段五：归一化热度得分的最大值（用于 Min-Max 归一化）──────────────
+        final List<String> finalUserTags = userTags;
+        double maxHot = candidates.stream()
+                .mapToDouble(this::computeHotScore)
+                .max().orElse(1.0);
+        if (maxHot == 0) maxHot = 1.0;
+
+        // ── 阶段六：对每个候选景点计算综合得分，排序取 Top-N ─────────────────
+        final double finalAlpha = alpha, finalBeta = beta, finalGamma = gamma;
+        final double finalMaxHot = maxHot;
+        final Map<Long, Double> finalIbcfScoreMap = ibcfScoreMap;
+
+        List<Attraction> ranked = candidates.stream()
+                .sorted(Comparator.comparingDouble((Attraction a) -> {
+                    List<String> aTags = parseTagsSafely(a.getTags(), a.getId());
+
+                    // CBF：Jaccard 相似度（用户偏好标签 ∩ 景点标签）
+                    double cbf = computeJaccardScore(finalUserTags, aTags);
+
+                    // IBCF：基于物品协同过滤预测分（已归一化）
+                    double ibcf = finalIbcfScoreMap.getOrDefault(a.getId(), 0.0);
+
+                    // 热度：Min-Max 归一化
+                    double hot = computeHotScore(a) / finalMaxHot;
+
+                    return -(finalAlpha * cbf + finalBeta * ibcf + finalGamma * hot);
+                }))
+                .limit(limit)
+                .collect(Collectors.toList());
+
+        List<AttractionResponse> responses = convertToResponseList(ranked, userId);
+        log.info("混合推荐景点完成，返回数量: {}", responses.size());
         return responses;
+    }
+
+    /**
+     * 基于物品的协同过滤（IBCF）得分计算。
+     *
+     * <p>算法步骤：
+     * <ol>
+     *   <li>从用户行为历史（收藏+足迹）出发，在全站找到与用户有相同行为的邻居用户集合。</li>
+     *   <li>统计邻居用户对各候选景点的交互次数，作为共现强度。</li>
+     *   <li>分别对收藏（权重1.0）和足迹（权重0.6）叠加，并除以邻居总数归一化。</li>
+     * </ol>
+     *
+     * @param userId       目标用户ID
+     * @param historyIds   用户历史行为景点ID集合（收藏∪足迹）
+     * @param candidateIds 候选景点ID列表
+     * @param favoritedIds 用户收藏景点ID集合
+     * @param footprintIds 用户足迹景点ID集合
+     * @return 各候选景点的IBCF预测分（值域[0,1]）
+     */
+    private Map<Long, Double> computeIBCFScores(Long userId, Set<Long> historyIds,
+                                                 List<Long> candidateIds,
+                                                 Set<Long> favoritedIds,
+                                                 Set<Long> footprintIds) {
+        Map<Long, Double> scores = new HashMap<>();
+        if (historyIds.isEmpty() || candidateIds.isEmpty()) return scores;
+
+        // 1. 找收藏维度的邻居用户
+        Set<Long> favNeighbors = new HashSet<>(
+                favoriteMapper.selectNeighborUserIdsByAttractionIds(historyIds, userId));
+        // 2. 找足迹维度的邻居用户
+        Set<Long> fpNeighbors = new HashSet<>(
+                footprintMapper.selectNeighborUserIdsByAttractionIds(historyIds, userId));
+
+        Set<Long> allNeighbors = new HashSet<>();
+        allNeighbors.addAll(favNeighbors);
+        allNeighbors.addAll(fpNeighbors);
+
+        if (allNeighbors.isEmpty()) {
+            log.debug("IBCF：未找到邻居用户，跳过协同过滤");
+            return scores;
+        }
+        log.debug("IBCF：邻居用户数={}", allNeighbors.size());
+
+        double neighborCount = allNeighbors.size();
+
+        // 3. 统计邻居对候选景点的收藏数
+        List<Map<String, Object>> favCounts =
+                favoriteMapper.countFavoritesByUsersAndAttractions(allNeighbors, candidateIds);
+        for (Map<String, Object> row : favCounts) {
+            Long aid = toLong(row.get("attraction_id"));
+            double cnt = toDouble(row.get("cnt"));
+            scores.merge(aid, BEHAVIOR_FAVORITE_WEIGHT * cnt / neighborCount, Double::sum);
+        }
+
+        // 4. 统计邻居对候选景点的足迹数
+        List<Map<String, Object>> fpCounts =
+                footprintMapper.countFootprintsByUsersAndAttractions(allNeighbors, candidateIds);
+        for (Map<String, Object> row : fpCounts) {
+            Long aid = toLong(row.get("attraction_id"));
+            double cnt = toDouble(row.get("cnt"));
+            scores.merge(aid, BEHAVIOR_FOOTPRINT_WEIGHT * cnt / neighborCount, Double::sum);
+        }
+
+        // 5. 将原始分归一化到 [0, 1]
+        double maxScore = scores.values().stream().mapToDouble(Double::doubleValue).max().orElse(1.0);
+        if (maxScore > 0) {
+            scores.replaceAll((k, v) -> v / maxScore);
+        }
+
+        return scores;
+    }
+
+    /**
+     * 计算用户偏好标签与景点标签之间的 Jaccard 相似度。
+     *
+     * <p>公式：|UserTags ∩ AttractionTags| / |UserTags ∪ AttractionTags|
+     *
+     * @param userTags       用户偏好标签列表
+     * @param attractionTags 景点标签列表
+     * @return Jaccard 相似度，值域 [0, 1]
+     */
+    private double computeJaccardScore(List<String> userTags, List<String> attractionTags) {
+        if (userTags.isEmpty() || attractionTags.isEmpty()) return 0.0;
+        Set<String> uSet = new HashSet<>(userTags);
+        Set<String> aSet = new HashSet<>(attractionTags);
+        Set<String> intersection = new HashSet<>(uSet);
+        intersection.retainAll(aSet);
+        Set<String> union = new HashSet<>(uSet);
+        union.addAll(aSet);
+        return union.isEmpty() ? 0.0 : (double) intersection.size() / union.size();
+    }
+
+    /**
+     * 计算景点热度原始分。
+     *
+     * <p>公式：0.4×collectCount + 0.3×commentCount + 0.2×rating×20 + 0.1×viewCount
+     *
+     * @param a 景点实体
+     * @return 热度原始分（未归一化）
+     */
+    private double computeHotScore(Attraction a) {
+        double collect = a.getCollectCount() != null ? a.getCollectCount() : 0;
+        double comment = a.getCommentCount() != null ? a.getCommentCount() : 0;
+        double rating  = a.getRating() != null ? a.getRating().doubleValue() : 0.0;
+        double view    = a.getViewCount() != null ? a.getViewCount() : 0;
+        return HOT_W_COLLECT * collect
+                + HOT_W_COMMENT * comment
+                + HOT_W_RATING  * rating * 20
+                + HOT_W_VIEW    * view;
+    }
+
+    private static Long toLong(Object obj) {
+        if (obj == null) return null;
+        if (obj instanceof Long) return (Long) obj;
+        return ((Number) obj).longValue();
+    }
+
+    private static double toDouble(Object obj) {
+        if (obj == null) return 0.0;
+        return ((Number) obj).doubleValue();
     }
     
     @Override

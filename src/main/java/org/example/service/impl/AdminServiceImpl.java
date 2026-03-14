@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.*;
 import org.example.entity.Attraction;
+import org.example.entity.Banner;
 import org.example.entity.City;
 import org.example.entity.Comment;
 import org.example.entity.User;
@@ -38,10 +39,24 @@ public class AdminServiceImpl implements AdminService {
     private final UserMapper userMapper;
     private final CommentMapper commentMapper;
     private final AdminMapper adminMapper;
+    private final BannerMapper bannerMapper;
     private final AttractionService attractionService;
     private final ObjectMapper objectMapper;
 
     // ==================== 4.1 景点数据管理 ====================
+
+    @Override
+    public IPage<AttractionResponse> listAttractions(AdminAttractionQueryRequest request) {
+        log.info("后台查询景点列表，关键词: {}, 城市ID: {}", request.getKeyword(), request.getCityId());
+
+        AttractionQueryRequest query = new AttractionQueryRequest();
+        query.setPage(request.getPage() == null || request.getPage() < 1 ? 1 : request.getPage());
+        query.setSize(request.getSize() == null || request.getSize() < 1 ? 10 : request.getSize());
+        query.setKeyword(request.getKeyword());
+        query.setCityId(request.getCityId());
+
+        return attractionService.queryAttractions(query, null);
+    }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -380,5 +395,119 @@ public class AdminServiceImpl implements AdminService {
             trend.add(item);
         }
         return trend;
+    }
+
+    // ==================== 4.6 轮播图管理 ====================
+
+    @Override
+    public List<BannerResponse> getAllBanners() {
+        log.info("后台获取全部轮播图列表");
+        LambdaQueryWrapper<Banner> wrapper = new LambdaQueryWrapper<>();
+        wrapper.orderByDesc(Banner::getSortOrder).orderByAsc(Banner::getId);
+        List<Banner> banners = bannerMapper.selectList(wrapper);
+        return banners.stream().map(this::convertBannerToResponse).collect(java.util.stream.Collectors.toList());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public BannerResponse createBanner(BannerSaveRequest request) {
+        log.info("后台新增轮播图，标题: {}", request.getTitle());
+
+        if (!StringUtils.hasText(request.getTitle())) {
+            throw new BusinessException("标题不能为空");
+        }
+        if (!StringUtils.hasText(request.getImageUrl())) {
+            throw new BusinessException("图片URL不能为空");
+        }
+        if (request.getAttractionId() != null && attractionMapper.selectById(request.getAttractionId()) == null) {
+            throw new BusinessException("关联景点不存在");
+        }
+
+        Banner banner = new Banner();
+        copyBannerRequest(request, banner);
+        bannerMapper.insert(banner);
+
+        log.info("后台新增轮播图成功，ID: {}", banner.getId());
+        return convertBannerToResponse(banner);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public BannerResponse updateBanner(Long bannerId, BannerSaveRequest request) {
+        log.info("后台编辑轮播图，ID: {}", bannerId);
+
+        Banner banner = bannerMapper.selectById(bannerId);
+        if (banner == null) {
+            throw new BusinessException("轮播图不存在");
+        }
+        if (request.getAttractionId() != null && attractionMapper.selectById(request.getAttractionId()) == null) {
+            throw new BusinessException("关联景点不存在");
+        }
+
+        copyBannerRequest(request, banner);
+        bannerMapper.updateById(banner);
+
+        log.info("后台编辑轮播图成功，ID: {}", bannerId);
+        return convertBannerToResponse(banner);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void deleteBanner(Long bannerId) {
+        log.info("后台删除轮播图，ID: {}", bannerId);
+
+        Banner banner = bannerMapper.selectById(bannerId);
+        if (banner == null) {
+            throw new BusinessException("轮播图不存在");
+        }
+        bannerMapper.deleteById(bannerId);
+        log.info("后台删除轮播图成功，ID: {}", bannerId);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void updateBannerStatus(Long bannerId, Integer status) {
+        log.info("后台修改轮播图状态，ID: {}, 状态: {}", bannerId, status);
+
+        if (status == null || (status != 0 && status != 1)) {
+            throw new BusinessException("状态值非法，0-禁用 1-启用");
+        }
+        Banner banner = bannerMapper.selectById(bannerId);
+        if (banner == null) {
+            throw new BusinessException("轮播图不存在");
+        }
+        banner.setStatus(status);
+        bannerMapper.updateById(banner);
+        log.info("后台修改轮播图状态成功，ID: {}, 状态: {}", bannerId, status == 1 ? "启用" : "禁用");
+    }
+
+    private void copyBannerRequest(BannerSaveRequest request, Banner banner) {
+        if (StringUtils.hasText(request.getTitle())) banner.setTitle(request.getTitle());
+        if (StringUtils.hasText(request.getImageUrl())) banner.setImageUrl(request.getImageUrl());
+        banner.setLinkUrl(request.getLinkUrl());
+        banner.setAttractionId(request.getAttractionId());
+        if (request.getSortOrder() != null) banner.setSortOrder(request.getSortOrder());
+        if (request.getStatus() != null) banner.setStatus(request.getStatus());
+    }
+
+    private BannerResponse convertBannerToResponse(Banner banner) {
+        BannerResponse response = new BannerResponse();
+        response.setId(banner.getId());
+        response.setTitle(banner.getTitle());
+        response.setImageUrl(banner.getImageUrl());
+        response.setLinkUrl(banner.getLinkUrl());
+        response.setAttractionId(banner.getAttractionId());
+        response.setSortOrder(banner.getSortOrder());
+        response.setStatus(banner.getStatus());
+        response.setCreatedTime(banner.getCreatedTime());
+        response.setUpdatedTime(banner.getUpdatedTime());
+
+        if (banner.getAttractionId() != null) {
+            Attraction attraction = attractionMapper.selectById(banner.getAttractionId());
+            if (attraction != null) {
+                response.setAttractionName(attraction.getName());
+            }
+        }
+        return response;
     }
 }
