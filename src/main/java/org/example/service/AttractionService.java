@@ -58,4 +58,10 @@ public interface AttractionService {
      * @return 相似景点列表
      */
     List<AttractionResponse> getSimilarAttractions(Long attractionId, int limit, Long userId);
+
+    /**
+     * 获取数据库中所有景点的去重标签列表，供前端偏好选择使用
+     * @return 所有可用标签（去重、排序）
+     */
+    List<String> getAvailableTags();
 }

@@ -9,6 +9,19 @@ spring:
     url: jdbc:mysql://localhost:3306/travel_social?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
     password: lyz20040208
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 3000ms
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 1464378074@qq.com
+    password: ctxtjikpemljjfjj
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
   jackson:
     time-zone: GMT+8
     date-format: yyyy-MM-dd HH:mm:ss

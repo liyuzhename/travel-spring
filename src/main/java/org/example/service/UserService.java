@@ -61,4 +61,16 @@ public interface UserService {
      * @return 用户信息分页结果
      */
     IPage<UserInfoResponse> searchUsers(String keyword, Long currentUserId, int page, int size);
+
+    /**
+     * 忘记密码-发送验证码到注册邮箱
+     * @param request 包含用户名
+     */
+    void sendResetCode(SendCodeRequest request);
+
+    /**
+     * 忘记密码-使用验证码重置密码
+     * @param request 包含邮箱、验证码、新密码
+     */
+    void resetPasswordByCode(ForgetPasswordRequest request);
 }

@@ -70,6 +70,14 @@ public class AttractionController {
     }
     
     /**
+     * 获取所有可用标签（供偏好设置页面展示真实选项）
+     */
+    @GetMapping("/tags")
+    public Result<List<String>> getAvailableTags() {
+        return Result.success(attractionService.getAvailableTags());
+    }
+
+    /**
      * 相似景点推荐
      */
     @GetMapping("/{attractionId}/similar")

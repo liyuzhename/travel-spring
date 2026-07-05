@@ -80,4 +80,24 @@ public class UserController {
     public Result<Void> logout() {
         return Result.success("退出登录成功");
     }
+
+    /**
+     * 忘记密码-发送验证码到注册邮箱
+     * POST /api/user/forget-password/send-code
+     */
+    @PostMapping("/forget-password/send-code")
+    public Result<Void> sendResetCode(@Valid @RequestBody SendCodeRequest request) {
+        userService.sendResetCode(request);
+        return Result.success("验证码已发送到您的注册邮箱，请在5分钟内使用");
+    }
+
+    /**
+     * 忘记密码-验证码校验并重置密码
+     * POST /api/user/forget-password
+     */
+    @PostMapping("/forget-password")
+    public Result<Void> forgetPassword(@Valid @RequestBody ForgetPasswordRequest request) {
+        userService.resetPasswordByCode(request);
+        return Result.success("密码重置成功，请重新登录");
+    }
 }

@@ -9,13 +9,18 @@ import org.example.dto.*;
 import org.example.entity.User;
 import org.example.exception.BusinessException;
 import org.example.mapper.UserMapper;
+import org.example.service.EmailService;
 import org.example.service.UserService;
 import org.example.util.JwtUtil;
 import org.example.util.PasswordUtil;
 import org.springframework.beans.BeanUtils;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+
+import java.security.SecureRandom;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 用户服务实现类
@@ -27,6 +32,11 @@ public class UserServiceImpl implements UserService {
     
     private final UserMapper userMapper;
     private final JwtUtil jwtUtil;
+    private final StringRedisTemplate redisTemplate;
+    private final EmailService emailService;
+
+    private static final String RESET_CODE_PREFIX = "forget:code:";
+    private static final long CODE_TTL_MINUTES = 5L;
     
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -274,5 +284,69 @@ public class UserServiceImpl implements UserService {
 
         log.info("搜索用户完成，关键词: {}, 共{}条", keyword, userPage.getTotal());
         return responsePage;
+    }
+
+    @Override
+    public void sendResetCode(SendCodeRequest request) {
+        log.info("发送密码重置验证码，用户名: {}", request.getUsername());
+
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername, request.getUsername());
+        User user = userMapper.selectOne(wrapper);
+
+        if (user == null) {
+            log.warn("发送验证码失败：用户名不存在 - {}", request.getUsername());
+            throw new BusinessException("用户名不存在");
+        }
+
+        if (!StringUtils.hasText(user.getEmail())) {
+            log.warn("发送验证码失败：用户未绑定邮箱 - {}", request.getUsername());
+            throw new BusinessException("该账号未绑定邮箱，无法通过邮箱找回密码");
+        }
+
+        String code = String.format("%06d", new SecureRandom().nextInt(1000000));
+        String redisKey = RESET_CODE_PREFIX + user.getEmail();
+        redisTemplate.opsForValue().set(redisKey, code, CODE_TTL_MINUTES, TimeUnit.MINUTES);
+
+        emailService.sendVerificationCode(user.getEmail(), code);
+        log.info("密码重置验证码已发送，用户名: {}, 邮箱: {}", request.getUsername(), user.getEmail());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void resetPasswordByCode(ForgetPasswordRequest request) {
+        log.info("重置密码，邮箱: {}", request.getEmail());
+
+        String redisKey = RESET_CODE_PREFIX + request.getEmail();
+        String savedCode = redisTemplate.opsForValue().get(redisKey);
+
+        if (!StringUtils.hasText(savedCode)) {
+            log.warn("重置密码失败：验证码已过期，邮箱: {}", request.getEmail());
+            throw new BusinessException("验证码已过期，请重新获取");
+        }
+
+        if (!savedCode.equals(request.getCode())) {
+            log.warn("重置密码失败：验证码错误，邮箱: {}", request.getEmail());
+            throw new BusinessException("验证码错误");
+        }
+
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getEmail, request.getEmail());
+        User user = userMapper.selectOne(wrapper);
+
+        if (user == null) {
+            log.warn("重置密码失败：邮箱未注册 - {}", request.getEmail());
+            throw new BusinessException("该邮箱未注册");
+        }
+
+        user.setPassword(PasswordUtil.encode(request.getNewPassword()));
+        int result = userMapper.updateById(user);
+        if (result <= 0) {
+            log.error("重置密码失败：数据库更新失败，邮箱: {}", request.getEmail());
+            throw new BusinessException("密码重置失败，请稍后重试");
+        }
+
+        redisTemplate.delete(redisKey);
+        log.info("密码重置成功，邮箱: {}", request.getEmail());
     }
 }
